@@ -571,7 +571,7 @@ const Net={host:true,hid:null,slot:0,me:Math.random().toString(36).slice(2,10).r
   else if(m.t==='nst'&&H)this.nst(m.i,m.n);
   else if(['take','putn','home'].includes(m.t)){if(this.host&&m.w===m.f)nestReq(m)}
   else if(m.t==='hit'||m.t==='trap'){if(m.to===this.me)got1(m)}},
- nst(i,a){if(!NS[i]||!Array.isArray(a)||!Z[a[1]]||!isM(a[2])||!isW(a[6]))return;Object.assign(NS[i],{st:a[0]&3,z:a[1],m:a[2],by:a[3]||null,x:+a[4]||0,y:+a[5]||0,w:a[6],t0:a[7]|0,t:NS[i].t>0?NS[i].t:12});spotted(i);nestIs(i)},
+ nst(i,a){if(!NS[i]||!Array.isArray(a)||!Z[a[1]]||!isM(a[2])||!isW(a[6]))return;Object.assign(NS[i],{st:a[0]&3,z:a[1],m:a[2],by:a[3]||null,x:+a[4]||0,y:+a[5]||0,w:a[6],t0:a[7]|0,t:NS[i].t>0?NS[i].t:12});if(p.C&&p.C.i===i&&!(NS[i].st===1&&NS[i].by===this.me)){p.C=null;hud()}spotted(i);nestIs(i)},
  rtc(p){return window.RTCPeerConnection?p.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}):null},
  wire(p,d){if(d.label==='e')p.dcE=d;else p.dcS=d;d.onmessage=e=>{if(this.peers[p.id]!==p)return;try{const m=JSON.parse(e.data);if(m.f===p.id)this.got(m)}catch(x){console.warn(x)}}},
  gathered:p=>new Promise(r=>{if(p.iceGatheringState==='complete')return r();const t=setTimeout(r,1800);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(t);r()}})}),
@@ -663,7 +663,7 @@ function nestReq(m){const n=NS[m.i];if(!n)return;if(m.t=='take'){if(n.st==0||n.s
 /* 巣の状態が変わったとき（自分が取れたなら持つ） */
 function nestIs(i){const n=NS[i];if(n.st==1&&n.by===who()&&!(p.C&&p.C.i===i)){if(p.dead||p.C)return req({t:'putn',i,x:n.x,y:n.y,w:who()});p.C={k:'n',i,e:1,z:n.z,m:n.m,w:n.w};p.ice=0;sfx('grab');hud();
   const N=NST[i];if(!MOM||MOM.g!==N.g){const z=BS[N.b][1],s=SP[z],sc=N.boss?BS_SC(z):momSc(z),G=NG[N.g];MOM={i,g:N.g,z,sc,fl:BS[N.b][2],boss:N.boss,w:s.width*sc,h:s.height*sc,x:homeX(G),y:G.y,vx:0,vy:0,on:1,jt:0,st:'wake',t:0,f:1}}else if(MOM.st!='trap'){MOM.i=i;MOM.st='chase';MOM.t=0}
-  toast(`${nameOf(p.C)}（${kg(p.C)}kg）をとった。${NST[i].boss?BS[NST[i].b][0].split('　')[1]:'番人'}が起きた、キャンプへ走れ！`)}}
+  toast(`${nameOf(p.C)}（${kg(p.C)}kg）をとった。${NST[i].boss?BS[NST[i].b][0].split('　')[1]:'番人'}は3秒で起きる、キャンプへ走れ！`)}}
 const BS_SC=z=>{const w=SP[z].width;return w>22?2.3:w>15?3:4},momSc=z=>clamp(40/SP[z].width,1.4,2.6);
 /* 番人の寝場所：巣のとなりの、ちゃんと立てる所 */
 function homeX(G){if(G.hx)return G.hx;for(const d of[38,-38,26,-26,14])if(!box(G.x+d,G.y)&&[-4,4].every(a=>at((G.x+d+a)/T|0,G.y/T|0)==1))return G.hx=G.x+d;return G.hx=G.x}
@@ -675,8 +675,8 @@ function walk(m,tx,ty,v,dt){const dx=tx-m.x,dy=ty-m.y;let d=Math.abs(dx)>5?Math.
  const oy=m.y;m.y+=m.vy*dt;m.on=0;
  if(m.vy<0){if(box(m.x,m.y)){m.y=oy;m.vy=0;if(wall){m.alt=.7;m.ad=-d}}}else{const r0=Math.floor(m.y/T);for(const a of[-5,4]){const q=at(Math.floor((m.x+a)/T),r0);if(q==1||q==2&&m.dr<=0&&oy<=r0*T+2){m.y=r0*T;m.on=1;m.vy=0}}}
  if(m.on){const X=m.x/T|0,Y=m.y/T|0,g=x=>{for(let q=0;q<3;q++){const k=at(x,Y+q);if(k==1||k==2)return 1}return 0};if(d&&dy<50&&!g(X+d)&&m.jt<=0){m.vy=-330;m.vx=d*v*1.25;m.jt=.4}else if(dy<-26&&Math.abs(dx)<90&&m.jt<=0){m.vy=-345;m.jt=.9}else if(dy>30&&at(X,Y)==2)m.dr=.25;if(Math.abs(m.vx)>40){m.wk=(m.wk||0)+dt*v/9;if(Math.random()<dt*9)FX.push({x:m.x-m.f*m.w*.2,y:m.y-2,vx:-m.f*20,vy:-18,l:.3,c:'#ffffff88'})}}}
-function mom(dt){const m=MOM;if(!m)return;m.t+=dt;const G=NG[m.g],b=G.b,has=!p.dead&&p.C&&NST[p.C.i].g===m.g,to=s=>{m.st=s;m.t=0},v=((m.boss?104:90)+ORD.indexOf(b)*6)*(night()?1.08:1);
- if(m.st=='wake'){if(m.t>.75){to(has?'chase':'back');sfx('roar');if(m.boss)sk=.4}return}
+function mom(dt){const m=MOM;if(!m)return;m.t+=dt;const G=NG[m.g],b=G.b,has=!p.dead&&p.C&&NST[p.C.i].g===m.g,to=s=>{m.st=s;m.t=0},v=((m.boss?84:74)+ORD.indexOf(b)*4.5)*Math.min(1,.7+m.t*.06);
+ if(m.st=='wake'){if(m.t>3){to(has?'chase':'back');sfx('roar');if(m.boss)sk=.4}return}
  if(m.st=='trap'){if(m.t>3)to('chase');return}
  if(m.st=='chase'){if(!has)to('back');else if(Math.hypot(p.x-m.x,p.y-m.y)>520||m.t>45||bio(m.x/T|0,(m.y-8)/T|0)!=b&&bio(p.x/T|0,(p.y-8)/T|0)!=b){to('back');toast('番人があきらめた。キャンプから村へ帰ろう')}
   else{walk(m,p.x,p.y,v,dt);const q=TRP.findIndex(q=>Math.abs(q.x-m.x)<12&&Math.abs(q.y-m.y)<14);if(q>=0){TRP.splice(q,1);to('trap');sfx('smash');puff(m.x,m.y-6,'#d5dae2',14,100);return}
@@ -691,20 +691,22 @@ function eggs(dt){const P=p,me=mineB();if(!me)return;
  svT-=dt;if(svT<=0){svT=4;hud();save()}
  trT-=dt;for(const q of TRP)q.t-=dt;TRP=TRP.filter(q=>q.t>0);
  mom(dt);if(P.dead)return;
- if(Net.host)NS.forEach((n,i)=>{if(n.st==3&&(n.t-=dt)<=0)nset(i,fresh_(i));else if(n.st==2&&(n.t-=dt)<=0)nset(i,{st:0,x:NST[i].x,y:NST[i].y});else if(n.st==1&&!act(n.by)&&!(Net.peers[n.by]))nset(i,{st:0,by:null,x:NST[i].x,y:NST[i].y})});
+ if(Net.host)NS.forEach((n,i)=>{if(n.st==2&&(n.t-=dt)<=0)nset(i,{st:0,x:NST[i].x,y:NST[i].y});else if(n.st==1&&!act(n.by)&&!(Net.peers[n.by]))nset(i,{st:0,by:null,x:NST[i].x,y:NST[i].y})});
  for(const q of Net.list())if(q.A)glide(q.A,dt);
  fullT-=dt;
  if(P.C&&P.stn<=0&&P.inv<=0)for(const q of Net.list()){const x=(q.tp||[]).find(x=>Math.abs(x[0]-P.x)<10&&Math.abs(x[1]-P.y)<12);if(x){q.tp=q.tp.filter(z=>z!==x);P.stn=3;P.vx=0;sfx('smash');puff(x[0],x[1]-6,'#d5dae2',12,90);dropC();toast(`${actName(q.id)}のわなにかかった！3秒動けない`);tell(q.id,{t:'trap',x:x[0]});break}}
  if(P.C&&inV(P.y)&&BI==13&&inB(Net.slot,P.x)){if(freeJ(me)>=0)deliver();else if(fullT<=0){fullT=4;toast('基地がいっぱい。入れかえたい動物の前でボタンを押そう')}}}
 /* 昼と夜（5分で1周、さいごの1分が夜）・星のかけら・環境の変異 */
-function sky(dt){const o=dayT;dayT+=dt;if(o<DAY&&dayT>=DAY){star_=0;sfx('roar');toast('夜になった。巣の卵が入れかわり、レアが出やすい！')}
- if(Net.host&&o<DAY&&dayT>=DAY)refill();
- if(dayT>=CYC){dayT-=CYC;const l=mineB().it.filter(o=>o&&o.e&&!o.by&&!(o.m&8)&&Math.random()<.25);l.forEach(o=>o.m|=8);if(l.length){S.mu|=8;sync(Net.slot)}toast(l.length?`朝がきた。卵${l.length}つに月光の変異が付いた！`:'朝がきた');save()}
+let wasN=false;
+function sky(dt){const o=dayT;dayT+=dt;if(dayT>=CYC)dayT-=CYC;if(o<DAY-10&&dayT>=DAY-10&&dayT<DAY){feed('あと10秒で夜。全員スタートにもどって、持ってる卵は消えるよ','#ffd23f',1);sfx('trick')}
+ const nw=night();if(nw&&!wasN){star_=0;TRP=[];STAR=[];const had=p.C;p.C=null;MOM=null;if(Net.host)refill();if(!p.dead){home();if(mode=='map')show('play')}sfx('roar');toast(had?'夜になった。運んでた卵は消えて、巣の卵が全部新しくなった！':'夜になった。巣の卵が全部新しくなった！');hud()}
+ if(!nw&&wasN){const l=mineB().it.filter(o=>o&&o.e&&!(o.m&8)&&Math.random()<.25);l.forEach(o=>o.m|=8);if(l.length){S.mu|=8;sync(Net.slot)}toast(l.length?`朝がきた。卵${l.length}つに月光の変異が付いた！`:'朝がきた');save()}
+ wasN=nw;
  if(night()){const q=[6,24,42];if(star_<3&&dayT-DAY>q[star_]){star_++;STAR.push({x:clamp(p.x+(Math.random()-.5)*220,20,WW*T-20),y:cam.y-20,g:0,t:0});sfx('trick')}}
  for(const s of STAR){s.t+=dt;if(!s.g){s.y+=150*dt;const v=at(s.x/T|0,s.y/T|0);if((v==1||v==2)&&s.y>p.y-90){s.g=1;s.y=(s.y/T|0)*T}if(s.y>p.y+260)s.t=99}if(Math.hypot(s.x-p.x,s.y-p.y+8)<22){s.t=99;S.star++;sfx('win');puff(s.x,s.y,'#ffe36a',16,110);toast('星のかけらを拾った。基地の卵に使える');hud();save()}}STAR=STAR.filter(s=>s.t<40);
  if(p.C&&p.C.k=='n'&&BI==6){p.ice=(p.ice||0)+dt;if(p.ice>12)env(64)}}
 function env(k){const C=p.C;if(!C||C.k!='n'||C.m&k)return;C.m=addM(C.m,k);S.mu|=k;const q=MU.find(q=>q[0]==k);sfx('gem');puff(p.x,p.y-24,q[3],20,120);toast(`卵に「${q[1]}」の変異が付いた！ 収入アップ`)}
-function refill(){NS.forEach((n,i)=>{if(n.st==0||n.st==3)Object.assign(n,fresh_(i))});if(online)Net.ev({t:'world',n:NS.map(packN)});NS.forEach((n,i)=>spotted(i))}
+function refill(){NS.forEach((n,i)=>Object.assign(n,fresh_(i)));if(online)Net.ev({t:'world',n:NS.map(packN)});NS.forEach((n,i)=>spotted(i))}
 /* ほかの人の猿をなめらかに */
 function glide(P,dt){P.t+=dt;P.stn-=dt;P.atk=Math.max(0,P.atk-dt);P.joy-=dt;if(P.nx!==undefined){const d=Math.hypot(P.nx-P.x,P.ny-P.y),k=d>160?1:1-Math.exp(-dt*14);P.nx+=P.vx*dt*.8;P.x+=(P.nx-P.x)*k;P.y+=(P.ny-P.y)*k}P.wt+=Math.abs(P.climb?20:P.vx)*dt/7;if(P.ang)P.ang+=dt*13}
 /* ---- 技が人や親に当たる ---- */
@@ -756,8 +758,8 @@ function nests(t,vis){NG.forEach((N,gi)=>{if(!vis(N.x,N.y,120))return;const x=N.
  let best=null;NS.forEach((n,i)=>{if(n.st!=0&&n.st!=2||!vis(n.x,n.y))return;const o={e:1,z:n.z,m:n.m,w:n.w},Y=n.st?n.y:n.y-3;aura(o,n.x,Y-6*WE[n.w],10*WE[n.w]);drawIt(o,n.x,Y,1);if(tier(n.z)>=4)tag(TN[tier(n.z)],n.x,Y-13*WE[n.w]-3,TC[tier(n.z)],6);if(!p.C&&Math.abs(n.y-p.y)<24&&Math.abs(n.x-p.x)<26&&(!best||Math.abs(n.x-p.x)<Math.abs(best.x-p.x)))best=n});
  if(best){cx.fillStyle='#fff';const h=13*WE[best.w]+7+Math.sin(t*7)*2;for(let i=0;i<4;i++)cx.fillRect(best.x-3+i|0,best.y-h+i|0,7-i*2,1)}
  for(const s of STAR){cx.globalAlpha=.35;disc(cx,s.x,s.y-5,9+Math.sin(t*6)*2|0,'#fff3a0');cx.globalAlpha=1;cx.fillStyle='#ffe36a';cx.fillRect(s.x-5|0,s.y-6|0,11,3);cx.fillRect(s.x-1|0,s.y-10|0,3,11);if(!s.g)for(let i=1;i<9;i++){cx.globalAlpha=1-i/9;cx.fillRect(s.x-1|0,s.y-10-i*7|0,2,5)}cx.globalAlpha=1}}
-function momDraw(m,t){const s=SP[m.z];if(!s)return;const wake=m.st=='wake',tr=m.st=='trap',go=!wake&&!tr,k=m.wk||t*9,bob=go?Math.abs(Math.sin(k))*4:0,sh=wake?Math.sin(t*60)*2:0;cx.save();cx.translate(Math.round(m.x+sh),Math.round(m.y-bob));if(go)cx.rotate(Math.sin(k)*.07);sleepy(m.z,m.sc,0,0,m.f,tr?t*6:t);cx.restore();
- if(wake)tag('！',m.x,m.y-s.height*m.sc-6,'#ff5a4a',14);if(m.st=='back')tag('…',m.x,m.y-s.height*m.sc-4,'#fff',9);if(tr){cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(m.x-8+i*4|0,m.y-7,2,7);for(let i=0;i<4;i++){const q=t*5+i*1.57;cx.fillStyle='#ffd23f';cx.fillRect(m.x+Math.cos(q)*s.width*m.sc*.4|0,m.y-s.height*m.sc-6+Math.sin(q)*3|0,3,3)}}}
+function momDraw(m,t){const s=SP[m.z];if(!s)return;const wake=m.st=='wake',tr=m.st=='trap',go=!wake&&!tr,k=m.wk||t*9,bob=go?Math.abs(Math.sin(k))*4:0,sh=wake&&!(m.t<2)?Math.sin(t*60)*2:0;cx.save();cx.translate(Math.round(m.x+sh),Math.round(m.y-bob));if(go)cx.rotate(Math.sin(k)*.07);sleepy(m.z,m.sc,0,0,m.f,tr?t*6:t);cx.restore();
+ if(wake)tag(m.t>2?'！！':m.t>1?'！':'？',m.x,m.y-s.height*m.sc-6,m.t>2?'#ff5a4a':'#ffd23f',14);if(m.st=='back')tag('…',m.x,m.y-s.height*m.sc-4,'#fff',9);if(tr){cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(m.x-8+i*4|0,m.y-7,2,7);for(let i=0;i<4;i++){const q=t*5+i*1.57;cx.fillStyle='#ffd23f';cx.fillRect(m.x+Math.cos(q)*s.width*m.sc*.4|0,m.y-s.height*m.sc-6+Math.sin(q)*3|0,3,3)}}}
 function trapDraw(x,y,c){cx.fillStyle='#8a94a4';cx.fillRect(x-8|0,y-3|0,16,3);cx.fillStyle=c;cx.fillRect(x-2|0,y-3|0,4,2);cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(x-8+i*3.5|0,y-7+(i==2?2:0)|0,2,5)}
 function actors(t,vis){const one=(P,n,c)=>{if(!P||!vis(P.x,P.y,50))return;monkey(P.x,P.y,P);if(P.C&&Z[P.C.z]&&(P.vine||P.gr))0;tag(n,P.x,P.y-(P.C?48:27),c,7);if(P.stn>0)for(let i=0;i<3;i++){const q=t*6+i*2.1;cx.fillStyle='#ffd23f';cx.fillRect(P.x+Math.cos(q)*9|0,P.y-26+Math.sin(q)*2|0,2,2)}};
  for(const q of TRP)if(vis(q.x,q.y))trapDraw(q.x,q.y,CAP[Net.slot]);for(const o of Net.list())for(const q of o.tp||[])if(vis(q[0],q[1]))trapDraw(q[0],q[1],CAP[o.slot]);
@@ -903,11 +905,12 @@ function openMap(){if(p.dead)return;show('map');$('toast').classList.remove('on'
  $('marks').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,go=()=>{warp(i);show('play');hud();toast(i==13?'村へもどった':`${BN[i]}へ飛んだ`)};if(p.C)return toast('卵を持ってる間は飛べない。キャンプまで運ぼう');if(S.seen.includes(i))return go();
   if(S.coin<AP[i])return toast(`${BN[i]}を開くには、あと${num(AP[i]-S.coin)}コイン`);modal(BN[i],`${num(AP[i])}コインで開く。いる動物：${POOL[i].filter(z=>tier(z)<7).map(z=>Z[z][0]).join('、')}、ディバイン`,[['開いて行く',()=>{S.coin-=AP[i];S.seen.push(i);save();go();sfx('win')}],['やめる',()=>{},'sub']])});
  $('mNet').textContent=online?`サーバーの番号は ${Net.code}（${Net.list().length+1}人）`:`${num(S.coin)}コイン`;$('mSnd').textContent=mute?'音を出す':'音を消す'}
+const home=()=>{Object.assign(p,{x:(BX[Net.slot]+7.5)*T,y:VY,...RST()});go2()};
 /* 村をはじめる */
-function begin(){const s=Net.slot;S.hp=S.max;STAR=[];if(Net.host)dayT=0;p.sl=s;p.C=null;p.dead=0;MOM=null;TRP=[];$('feed').textContent='';if(!Net.list().length||Net.host)B=Array(6).fill(null);else B[s]=null;NS=NST.map((_,i)=>fresh_(i));
- const b=B[s]=newBase(0);b.id=Net.me;b.it=S.items;b.n=S.slots;if(Net.host)setTimeout(()=>NS.forEach((n,i)=>spotted(i)),1500);$('room').hidden=true;$('modal').hidden=true;$('warn').hidden=true;paused=false;Object.assign(p,{x:(BX[s]+7.5)*T,y:VY,...RST()});go2();show('play');
+function begin(){const s=Net.slot;S.hp=S.max;STAR=[];dayT=0;wasN=false;p.sl=s;p.C=null;p.dead=0;MOM=null;TRP=[];$('feed').textContent='';if(!Net.list().length||Net.host)B=Array(6).fill(null);else B[s]=null;NS=NST.map((_,i)=>fresh_(i));
+ const b=B[s]=newBase(0);b.id=Net.me;b.it=S.items;b.n=S.slots;if(Net.host)setTimeout(()=>NS.forEach((n,i)=>spotted(i)),1500);$('room').hidden=true;$('modal').hidden=true;$('warn').hidden=true;paused=false;home();show('play');
  const g=Math.floor(Math.min(4*3600,(Date.now()-S.last)/1000)*rate(b)*.2);if(S.last&&g>20&&!begin.d){S.coin+=g;toast(`るすの間に${num(g)}コインたまってた`)}begin.d=1;hud();save();
- if(!S.tut){S.tut=1;modal('卵を盗んで、基地を大きくしよう','左の画面で動く。かべや木は、そのまま倒すだけでのぼれる。つるは近くで跳ぶとつかまる。',[['はじめる',()=>toast('矢印の先の門から、ジャングルへ出かけよう')]],'<p>① ジャングルの巣で卵を1つ選んでとる。番人が起きて、歩いて追ってくる。<br>② キャンプ（テント）まで逃げると村へ帰れる。大きい卵ほど重くて遅いけど、かせぐ。<br>③ 自分の基地に置くとかえって、コインをかせぐ。基地の中は安全。<br>④ 運んでる人をバナナでなぐると落とす。落ちた卵は早い者勝ち。わなも使える。<br>⑤ 5分に1回、夜がくる。レアな卵と星のかけらのチャンス。</p>')}}
+ if(!S.tut){S.tut=1;modal('卵を盗んで、基地を大きくしよう','左の画面で動く。かべや木は、そのまま倒すだけでのぼれる。つるは近くで跳ぶとつかまる。',[['はじめる',()=>toast('矢印の先の門から、ジャングルへ出かけよう')]],'<p>① ジャングルの巣で卵を1つ選んでとる。番人が3秒で起きて、歩いて追ってくる。<br>② キャンプ（テント）まで逃げると村へ帰れる。大きい卵ほど重くて遅いけど、かせぐ。<br>③ 自分の基地に置くとかえって、コインをかせぐ。基地の中は安全。<br>④ 運んでる人をバナナでなぐると落とす。落ちた卵は早い者勝ち。わなも使える。<br>⑤ 5分に1回、夜がくる。卵が全部新しくなって、全員スタートにもどる。</p>')}}
 function quit(){save();Net.leave();B=[];TRP=[];$('feed').textContent='';MOM=null;p.C=null;S=cleanS(raw(KEY()));show('title');label()}
 function start(){audio();full();Net.leave();begin()}
 $('go').onclick=start;$('go').hidden=NETOK;$('goR').hidden=$('goN').hidden=!NETOK;$('goR').onclick=()=>{audio();full();Net.random()};$('goN').onclick=()=>{audio();frShow()};$('nestB').onclick=()=>{if(!p.dead)nestMenu()};$('zooB').onclick=()=>{if(!p.dead)zoo()};$('mapB').onclick=openMap;$('mBack').onclick=()=>show('play');$('mZoo').onclick=()=>zoo();$('mSnd').onclick=()=>{mute=!mute;audio();$('mSnd').textContent=mute?'音を出す':'音を消す'};
