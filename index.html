@@ -50,18 +50,20 @@ img{image-rendering:pixelated}img.i{height:1.35em;width:auto;vertical-align:-.28
 #ctx{position:absolute;right:4cqh;bottom:39cqh;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #ctx .btn{white-space:nowrap;min-height:46px}
 .dead #pad,.dead #act,.dead #ctx{visibility:hidden}
-#toast{position:absolute;left:50%;top:24cqh;transform:translateX(-50%);background:#0b2a1de6;padding:5px 16px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast{position:absolute;left:50%;top:39cqh;transform:translateX(-50%);background:#0b2a1de6;padding:5px 16px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
+#feed{position:absolute;left:10px;top:54px;display:grid;gap:3px;justify-items:start;font-size:14px;line-height:1.35;pointer-events:none;max-width:56cqw}
+#feed div{background:#0b1a16d9;padding:3px 10px;border-radius:5px;white-space:nowrap}#feed .big_{font-size:15.5px;font-weight:800;border-left:4px solid currentColor}
 #warn{position:absolute;left:50%;top:54px;transform:translateX(-50%);background:#c4302a;color:#fff;padding:4px 16px;border-radius:6px;white-space:nowrap;font-size:15px;pointer-events:none}
 </style>
-<section id="title"><h1 class="big">たまご泥棒</h1><p>ジャングルの巣から卵を盗んで、友達の巣からも盗め。</p>
-<div><button class="btn" id="go">ボットと遊ぶ</button><button class="btn" id="goN">友達とオンライン</button><button class="btn sub" id="accB" hidden>アカウント</button></div></section>
+<section id="title"><h1 class="big">たまご泥棒</h1><p>ジャングルの巣から卵を盗んで、横取りされる前に持ち帰れ。</p>
+<div><button class="btn" id="goR">ランダムサーバー</button><button class="btn" id="goN">フレンドのサーバー</button><button class="btn" id="go" hidden>ひとりで試す</button><button class="btn sub" id="accB" hidden>アカウント</button></div></section>
 <div id="play" hidden>
  <div id="pad"><div id="base"><svg viewBox="0 0 100 100" fill="#fff3d2"><path d="M50 6l8 11H42zM50 94l8-11H42zM6 50l11-8v16zM94 50L83 42v16z"/></svg></div><div id="knob"></div></div>
- <div id="hud"><span id="hHp"></span><span id="hCoin"></span><span id="hDay"></span><span id="hRoom"></span><button id="nestB">巣</button><button id="mapB">地図</button></div>
+ <div id="hud"><span id="hHp"></span><span id="hCoin"></span><span id="hDay"></span><span id="hRoom"></span><button id="zooB">図鑑</button><button id="nestB">基地</button><button id="mapB">地図</button></div>
  <div id="act"><button id="bJ">ジャンプ</button><button id="bA">バナナ</button></div>
  <div id="ctx"><button class="btn" id="lockB" hidden></button><button class="btn" id="ctxB" hidden></button></div>
- <div id="warn" hidden></div>
+ <div id="feed" role="log"></div><div id="warn" hidden></div>
 </div>
 <style>
 #map{position:absolute;inset:0;background:#0f2d21;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,30cqw)}
@@ -80,10 +82,13 @@ img{image-rendering:pixelated}img.i{height:1.35em;width:auto;vertical-align:-.28
 #box,#rbox{background:var(--cream);color:var(--ink);border-radius:10px;padding:12px 18px;width:min(680px,95cqw);max-height:95cqh;overflow-y:auto;touch-action:pan-y}
 #box h2,#rbox h2{margin:0 0 2px;font:800 24px/1.2 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
 #box p,#rbox p{margin:0 0 8px;font-size:15px}
-#box .bs{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0}#box .bs button{flex:1 1 30%;line-height:1.35}
+#box .bs{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0}#box .bs button{flex:1 1 30%;line-height:1.35}#box .film~.bs{gap:8px}#box .film~.bs button{flex:1 1 20%;padding:4px 6px;font-size:15px}
 .film{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .pola{background:#fffaf0;border:1px solid #d9c79a;color:var(--ink);padding:5px 3px 3px;border-radius:4px;font-size:12px;line-height:1.35;text-align:center}
 .pola img{display:block;width:100%;height:44px;object-fit:contain;margin-bottom:2px}
+.film button.pola{width:100%;font:inherit;font-size:12px;line-height:1.35;cursor:pointer}.pola.sel{outline:4px solid #e2402f}.dt{display:flex;gap:2px;justify-content:center;margin-top:2px}.dt u{width:7px;height:7px;border-radius:50%}
+.tabs{display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;touch-action:pan-x}.tabs button{flex:none;background:#e8d9ae;border-radius:5px;padding:5px 8px;font-size:12.5px;color:var(--ink);min-height:34px}.tabs [aria-pressed=true]{background:var(--sun)}
+.t0,.t1{color:#6a5a40}.t2{color:#a03a7a}.t3{color:#b4570e}.t4{color:#4a4ad0}.t5{color:#c01f2f}.t6{color:#0a7f74}.t7{color:#a07400;font-weight:800}
 .pola.no{background:#cfe0b0}.pola.no img{filter:brightness(0) opacity(.5)}
 #rbox .r{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #num{font-size:40px;letter-spacing:.12em;font-weight:800}
@@ -92,18 +97,16 @@ img{image-rendering:pixelated}img.i{height:1.35em;width:auto;vertical-align:-.28
 <section id="map" hidden><div id="land"><canvas id="mc" width="520" height="210"></canvas><div id="marks"></div></div>
 <div id="side"><h2>どこへ行く？</h2><p>丸をタップすると飛べる。灰色のエリアはバナナコインで開くか、歩いて見つける。</p><p id="mNet"></p>
 <div class="row"><button class="btn sub" id="mSnd">音</button><button class="btn sub" id="mZoo">図鑑</button><button class="btn" id="mBack">もどる</button></div></div></section>
-<div id="room" hidden><div id="rbox"><h2>友達とオンライン</h2><p id="rm" role="status"></p>
- <div class="r" id="rA"><button class="btn" id="mkR">部屋を作る</button><button class="btn" id="jnR">番号で入る</button><button class="btn sub" id="rX">もどる</button></div>
- <div class="r" id="rK" hidden><b id="num">----</b><div id="keys"></div><button class="btn sub" id="rY">やめる</button></div></div></div>
+<div id="room" hidden><div id="rbox"><h2>オンライン</h2><p id="rm" role="status"></p><button class="btn sub" id="rY">もどる</button></div></div>
 <div id="modal" hidden><div id="box" role="dialog"></div></div>
 <div id="toast" role="status"></div>
 </div>
 <style>
-#acc{position:fixed;inset:0;z-index:20;background:#071512ee;display:grid;place-items:start center;padding:max(16px,env(safe-area-inset-top)) 16px;overflow:auto;touch-action:pan-y}
-#acc>div{background:var(--cream);color:var(--ink);border-radius:10px;padding:14px 18px;width:min(100%,400px);display:grid;gap:8px}
-#acc h2,#acc p{margin:0}#acc p,#acc small{font-size:14px;line-height:1.5}#acc label{font-size:13px;display:block}
-#acc input{display:block;width:100%;height:46px;border:2px solid #7a5a34;border-radius:6px;background:#fff;color:#1d1a14;font:600 16px/1 system-ui,sans-serif;padding:0 10px;user-select:text;-webkit-user-select:text;touch-action:manipulation;margin-bottom:8px}
-#acc form{display:grid;gap:8px}#acc .hd{display:flex;justify-content:space-between;align-items:center}
+#acc,#fr{position:fixed;inset:0;z-index:20;background:#071512ee;display:grid;place-items:start center;padding:max(16px,env(safe-area-inset-top)) 16px;overflow:auto;touch-action:pan-y}
+#acc>div,#fr>div{background:var(--cream);color:var(--ink);border-radius:10px;padding:14px 18px;width:min(100%,400px);display:grid;gap:8px}
+#acc h2,#acc p,#fr h2,#fr p,#fr h3{margin:0}#acc p,#acc small{font-size:14px;line-height:1.5}#acc label{font-size:13px;display:block}
+#acc input,#fr input{display:block;width:100%;height:46px;border:2px solid #7a5a34;border-radius:6px;background:#fff;color:#1d1a14;font:600 16px/1 system-ui,sans-serif;padding:0 10px;user-select:text;-webkit-user-select:text;touch-action:manipulation;margin-bottom:8px}
+#acc form{display:grid;gap:8px}#fr h3{font-size:15px;margin-top:6px}#fr form{display:grid;grid-template-columns:1fr auto;gap:8px}#fr input{margin:0}.fr{display:flex;gap:8px;align-items:center;margin-bottom:6px}.fr span{flex:1}#fr .hd,#acc .hd{display:flex;justify-content:space-between;align-items:center}
 </style>
 <div id="acc" hidden><div><div class="hd"><h2>アカウント</h2><button class="btn sub" id="aX">とじる</button></div><p id="aM" role="status"></p>
  <button class="btn" id="aMk" hidden></button>
@@ -112,6 +115,11 @@ img{image-rendering:pixelated}img.i{height:1.35em;width:auto;vertical-align:-.28
  <button class="btn" type="submit">ログイン</button><button class="btn sub" type="button" id="aNew">新しく作る</button>
  <small>モンキー配達と同じアカウントで入れる。パスワードを忘れると元にもどせない。ほかのサイトと同じパスワードは使わないでね。</small></form>
  <div id="aI" hidden><p id="aW"></p><button class="btn sub" id="aOut">ログアウト</button></div></div></div>
+<div id="fr" hidden><div><div class="hd"><h2>フレンドのサーバー</h2><button class="btn sub" id="fX">とじる</button></div><p id="fM" role="status"></p>
+ <div id="fN"><p>フレンドの居場所を見るには、アカウントが必要。</p><button class="btn" id="fLog">ログイン・新しく作る</button></div>
+ <div id="fA"><h3>フレンド</h3><div id="fL"></div><form id="fF"><input id="fU" aria-label="フレンドのアカウント名" placeholder="相手のアカウント名" autocapitalize="off" spellcheck="false" maxlength="10"><button class="btn sub" type="submit">申しこむ</button></form></div>
+ <h3>番号で入る</h3><form id="fC"><input id="fK" aria-label="サーバーの番号" placeholder="4けたか5けた" inputmode="numeric" maxlength="5"><button class="btn" type="submit">入る</button></form>
+ <button class="btn sub" id="fMk">フレンド用のサーバーを作る</button></div></div>
 
 <script>
 /* ===== 基本 ===== */
@@ -227,7 +235,7 @@ const palm=(c,x,y,s,col,col2)=>{for(const[d,l,u]of[[1,1,.35],[-1,1,.35],[1,.9,.8
 function crown(c,x,y,r,col,k,n=7){for(let i=0;i<n;i++)disc(c,x+(k()-.5)*r*2.3,y+(k()-.5)*r*.9,Math.round(r*(.5+k()*.4)),col);
  for(let i=0;i<n;i++)disc(c,x+(k()-.6)*r*1.9,y-r*.35+(k()-.5)*r*.6,Math.round(r*(.15+k()*.2)),shade(col,.12))}
 /* ===== 動物 ===== mode: 動き, b: すむ場所, pr: 値段, d: 危険, s: 臆病, hp: 体力 */
-const BN=['ふるさとの森','水の森','夕やけの断崖','空の島','きのこ洞窟','水晶の底','雪の森','花の楽園','炎の火山','星の海','かみなり雲','古代の遺跡','トゲの迷宮','巣の村','底なしの大穴','しゃぼん玉の空'];
+const BN=['ふるさとの森','水の森','夕やけの断崖','空の島','きのこ洞窟','水晶の底','雪の森','花の楽園','炎の火山','星の海','かみなり雲','古代の遺跡','トゲの迷宮','サルの村','底なしの大穴','しゃぼん玉の空'];
 const Z={capy:['カピバラ','walk',[0,1],15],parrot:['コンゴウインコ','fly',[0],20],turtle:['カメ','walk',[1],20],toucan:['オオハシ','fly',[0,3],25],frog:['ヤドクガエル','hop',[1,0],25],iguana:['イグアナ','walk',[2],25],
 tapir:['バク','walk',[0],30],arma:['アルマジロ','walk',[2],30],sloth:['ナマケモノ','hang',[0],30],snake:['アナコンダ','walk',[0,2],30,{d:1}],bat:['コウモリ','fly',[4],30,{d:1}],spider:['タランチュラ','drop',[4],35,{d:1}],
 morpho:['モルフォチョウ','fly',[0,3],35],anteater:['アリクイ','walk',[2],35],otter:['カワウソ','swim',[1],35],flam:['フラミンゴ','walk',[1,3],35],pira:['ピラニア','swim',[1],40,{d:1}],owl:['フクロウ','fly',[4,0],40],
@@ -241,7 +249,7 @@ pige:['ハト','walk',[0],15],cat:['のらネコ','walk',[7],30],dog:['まいご
  dtig:['雷神ヒョウ','walk',[2,10],500],drhi:['太陽サイ','walk',[8,11],620],dwha:['銀河クジラ','fly',[3,9,15],700],ddee:['月光ジカ','walk',[0,4,6],460],dpea:['虹のクジャク','walk',[7,0,1],480],ddra:['深海の竜王','fly',[5,14,1],800],dfox:['氷の女王ギツネ','walk',[6,9],540],dcob:['冥界コブラ','walk',[12,14],760]};
 const ZK=Object.keys(Z);
 /* ===== 記録 ===== */
-const fresh=()=>({v:2,coin:100,hp:5,max:5,slots:6,items:Array(18).fill(null),zoo:{},seen:[0,13],box:[],fog:[],run:0,pow:0,traps:1,star:0,mu:0,jump:0,para:0,tri:0,eg:0,st:0,tp:0,tut:0,last:0});
+const fresh=()=>({v:3,coin:100,hp:5,max:5,slots:6,items:Array(18).fill(null),zoo:{},seen:[0,13],box:[],fog:[],run:0,pow:0,star:0,mu:0,jump:0,para:0,tri:0,eg:0,st:0,tp:0,tut:0,last:0});
 let S=fresh();
 /* ===== 世界 =====  0空 1地面 2すりぬけ床 3水 4トゲ 5溶岩 */
 const WW=520,WH=210,M=new Uint8Array(WW*WH),TR=new Uint8Array(WW*WH);
@@ -308,7 +316,7 @@ const WI=[],TREE=[],VINE=[],SH=[],HUT=[],AN=[],DEC=[],DOOR=[],PLAT=[],SPIN=[],BO
    const y=m=='swim'?f[1]*T+12:m=='hang'?f[1]*T+4:m=='fly'||m=='drop'?f[1]*T+8:f[1]*T;AN.push({z,m,x:f[0]*T+8,y,hx:f[0]*T+8,hy:y,d:k()<.5?-1:1,hp:o?.hp||1,mh:o?.hp||1,dg:o?.d,shy:o?.s,st:0,shot:-99,ph:k()*6,w:0,hs:0})}}}
  for(let b=0;b<16;b++)for(const[x,y]of fl[b])if(at(x,y-1)!=4&&b!=13)DEC.push([x,y,b]);
  // 街：屋根は乗れる。雨どいはのぼれる
- for(const x0 of[410,425,440,465,480,495])for(let f=1;f<4;f++)for(let i=0;i<15;i++)set(x0+i,118-4*f,2);
+ for(const x0 of[410,425,440,465,480,495])for(let f=1;f<4;f++)for(let i=0;i<15;i++)set(x0+i,118-4*f,2);for(const x0 of[410,425,440,465,480,495])for(let j=1;j<13;j++)TR[(118-j)*WW+x0+14]=1;
  const G=(k,x,y,o)=>{const g={k,x:x*T,y:y*T,...o};g.hx=g.x;g.hy=g.y;GEAR.push(g)},zip=(x,y,X,Y)=>G('zip',x,y,{x2:X*T,y2:Y*T}),vine=(x,y,L)=>VINE.push({x:x*T,y:y*T,L,a:0,w:0,ph:x,rt:1});
  // 底なしの大穴：床はない。つかまる物だけで右はしの足場へ
  const row=(y0,s)=>{let x=415,y=y0;const K='vbzunbvczbunvb'.split('');for(let i=s;x<504;i++){y+=clamp(y0-y,-1.5,1.5);const c=K[i%K.length];if(c=='v'){vine(x+1,y-5,78);x+=7}if(c=='b'){G('bar',x,y);x+=6.5}if(c=='z'){zip(x,y-2,x+11,y+2);y+=1.5;x+=14}if(c=='u'){G('bub',x,y+1.5);y-=1.5;x+=6.5}if(c=='c'){G('can',x,y+2,{a:-.85});x+=11}if(c=='n'){const X=x|0,Y=y-3|0;NET.push({x:X,y:Y,w:4,h:6});for(let a=0;a<4;a++)for(let b=0;b<6;b++)TR[(Y+b)*WW+X+a]=1;x+=8}}};row(150,0);row(166,3);row(184,7);
@@ -434,7 +442,7 @@ function upd(dt){nowT+=dt;const P=p;if(P.dead){eggs(dt);return deadUpd(dt)}if(P.
   if(!tr(Math.floor(P.x/T),Math.floor((P.y-8)/T))){P.climb=0;if(dy<0)P.vy=-205;P.vcd=.25}
   if(jb>0){jb=0;P.climb=0;P.vcd=.35;P.vy=-275;P.vx=(dx||P.f)*150;flip();sfx('jump')}
  }else{
-  const sp=(wet?100:132)*(1+S.run*.05)*(P.C?1-(1-WS[P.C.w])*(1-S.pow*.12):1),tv=dx*sp,ac=P.on?(BI==6&&at(P.x/T|0,(P.y+2)/T|0)==1?230:1200):P.fl>0?0:Math.abs(P.vx)>sp&&Math.sign(P.vx)==Math.sign(tv)?110:700;P.vx+=clamp(tv-P.vx,-ac*dt,ac*dt);
+  const sp=(wet?100:132)*(1+S.run*.05+areaN()*.03)*(P.C?1-(1-WS[P.C.w])*(1-S.pow*.12):1),tv=dx*sp,ac=P.on?(BI==6&&at(P.x/T|0,(P.y+2)/T|0)==1?230:1200):P.fl>0?0:Math.abs(P.vx)>sp&&Math.sign(P.vx)==Math.sign(tv)?110:700;P.vx+=clamp(tv-P.vx,-ac*dt,ac*dt);
   P.air=P.on?.12:P.air-dt;
   if(jb>0){let ok=1;if(wet){const top=at(cxT,Math.floor((P.y-22)/T))!=3;P.vy=top?-285:-170}
    else if(P.air>0){P.vy=-290;puff(P.x,P.y,'#ffffffaa',3,30)}
@@ -465,7 +473,7 @@ function upd(dt){nowT+=dt;const P=p;if(P.dead){eggs(dt);return deadUpd(dt)}if(P.
  BOX.forEach((b,i)=>{if(!S.box.includes(i)&&Math.abs(b.x-P.x)<15&&Math.abs(b.y-P.y)<14){S.box.push(i);const c=b.c*(1+ORD.indexOf(bio(b.x/T|0,(b.y/T|0)-1)))*2;S.coin+=c;P.joy=.8;say('+'+c,b.x,b.y-14,'#ffd23f');puff(b.x,b.y-8,'#ffd23f',16,110);toast(`宝箱だ。${c}コイン`);sfx('win');hud();save()}});
  // 小屋・撮影の相手
  CTX=context();if(HN){const hi=HUT.indexOf(HN);if(S.hp<S.max){S.hp=S.max;hud()}if(!S.seen.includes(hi)){S.seen.push(hi);toast(`${BN[hi]}のキャンプを見つけた`);sfx('win');save()}}
- const lb=CTX?CTX.l:'',L0=$('ctxB');if(L0.textContent!=lb){L0.textContent=lb;L0.classList.toggle('sub',!!(CTX&&CTX.c))}L0.hidden=!lb;{const b=mineB(),k=$('lockB'),v=b&&BI==13&&inV(P.y)&&inB(Net.slot,P.x);k.hidden=!v;if(v){const f=b.trp.length>=S.traps,s=f?'わな 設置ずみ':b.cd>0?`わな準備中 ${Math.ceil(b.cd)}`:'わなをしかける';if(k.textContent!=s)k.textContent=s;k.disabled=f||b.cd>0}}
+ const lb=CTX?CTX.l:'',L0=$('ctxB');if(L0.textContent!=lb){L0.textContent=lb;L0.classList.toggle('sub',!!(CTX&&CTX.c))}L0.hidden=!lb;{const k=$('lockB'),v=BI!=13&&P.on&&!HN;k.hidden=!v;if(v){const s=trT>0?`わな準備中 ${Math.ceil(trT)}`:`わな（あと${3-TRP.length}）`;if(k.textContent!=s)k.textContent=s;k.disabled=trT>0||TRP.length>2}}
  {const l=night()?`夜 あと${Math.ceil(CYC-dayT)}秒`:`夜まで ${(DAY-dayT)/60|0}:${String(Math.floor((DAY-dayT)%60)).padStart(2,'0')}`,q=$('hDay');if(q.textContent!=l){q.textContent=l;q.style.color=night()?'#b9c4ff':''}}
  const c=Math.floor(P.x/T/10)+Math.floor(P.y/T/6)*52;if(c!=fogC){fogC=c;for(const o of[0,1,-1,52,-52,53,51,-51,-53])if(!S.fog.includes(c+o))S.fog.push(c+o)}
  const b=bio(Math.floor(P.x/T),Math.floor((P.y-8)/T));if(b!=BI&&BF>=1){BO=BI;BI=b;BF=0;BT=[];FB=[];hz=1;toast(HARD.includes(b)?`難関エリア　${BN[b]}`:BN[b])}BF=Math.min(1,BF+dt*1.6);
@@ -503,65 +511,67 @@ function gear(dt,dx,dy){const P=p,g=P.gr,go=(vx,vy)=>{jb=0;P.lg=g;P.lgt=.5;P.gr=
  else{if(Math.hypot(dx,dy)>.4)P.ca=Math.atan2(dy,dx);P.x=g.x;P.y=g.y-6;if(jb>0){const a=P.ca;go(Math.cos(a)*380,Math.sin(a)*430);P.fl=.42;P.y=g.y-22;sk=.25;sfx('bolt');puff(g.x,g.y-24,'#ffb0d8',18,130)}}}
 function abyss(){const P=p;if(BI!=14||P.y<201*T||P.dead)return;P.inv=0;hurt(1);if(P.dead)return;toast('底なしの霧に落ちた');const a=P.ax;P.gr=null;P.vine=null;if(a&&Math.abs(a.x-P.x)<2000&&a.y>128*T){P.x=a.x;P.y=(a.hy||a.y)-12}else{P.x=HUT[14].x;P.y=HUT[14].y}P.vx=0;P.vy=-300;P.dj=1+S.jump;P.inv=2}
 /* ===== オンライン =====
-   4けたの番号の部屋（6人まで）。Supabase で待ち合わせ → できれば端末どうしで直接つなぐ。
-   自分の猿と自分の巣は自分の端末が、ジャングルの卵とボットはホストの端末が管理する。
+   ランダムサーバー（5けた）：Supabase が空きのあるサーバーを選ぶ。知らない人どうしなので、通信は全部 Supabase 経由。
+   フレンド用サーバー（4けた）：番号かフレンド一覧から入る。できれば端末どうしで直接つなぐ。
+   自分の猿と自分の基地は自分の端末が、ジャングルの卵と夜はホストの端末が管理する。
    ホストが抜けたら、残った人のうち番号の若い人が引きつぐ。 */
 const SUPA_URL='https://rqcszltdzoaulonbkfjn.supabase.co',SUPA_KEY='sb_publishable_-rj7ljb-KcIRBk_crtZHGg_Ykp5G8cm';   // 公開用キー（見えてOK）
 const NETOK=/github\.io$|^localhost$/.test(location.hostname),okName=n=>typeof n==='string'&&/^[0-9A-Za-z_\u3041-\u3096\u30A1-\u30FA\u30FC\u3005\u4E00-\u9FFF]{2,10}$/.test(n)?n:'';
 const rpc=async(fn,body)=>{const r=await fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.text()).slice(0,200));return r.json()};
 const GK=['bar','zip','bub','can'],isS=s=>Number.isInteger(s)&&s>=0&&s<6,fin=(a,n)=>Array.isArray(a)&&a.length>=n&&a.slice(0,n).every(Number.isFinite);
-const Net={host:true,hid:null,slot:0,me:Math.random().toString(36).slice(2,10).replace(/^b/,'c').padEnd(8,'0'),peers:{},code:'',ch:null,sb:null,n:0,en:0,sD:0,sB:0,typed:null,tok:0,wait:false,
+const Net={host:true,hid:null,slot:0,me:Math.random().toString(36).slice(2,10).replace(/^b/,'c').padEnd(8,'0'),peers:{},code:'',ch:null,sb:null,n:0,en:0,sD:0,sB:0,tok:0,wait:false,get pub(){return this.code.length===5},
  list(){return Object.values(this.peers)},quiet:p=>(performance.now()-p.last)/1000,
- msg(s){$('rm').textContent=s},show(k){$('rA').hidden=k!='A';$('rK').hidden=k!='K'},
- init(){this.hid=this.me;$('keys').innerHTML=[1,2,3,4,5,'けす',6,7,8,9,0,'入る'].map(k=>`<button class="btn sub" data-k="${k}">${k}</button>`).join('');
-  $('keys').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)this.key(k)};$('mkR').onclick=()=>this.make();$('jnR').onclick=()=>{this.typed='';this.show('K');$('num').textContent='----';this.msg('友達の部屋の番号を入れてね。')};
-  $('rX').onclick=()=>{this.leave();$('room').hidden=true};$('rY').onclick=()=>this.open();
-  addEventListener('pagehide',()=>{if(online)this.ev({t:'bye'})});setInterval(()=>{if(online&&document.hidden)this.ev({t:'hb'})},4000);
-  const h=location.hash.slice(1);if(NETOK&&/^\d{4}$/.test(h)){this.open();this.join(h)}},
- open(){this.typed=null;$('room').hidden=false;this.show('A');this.msg(NETOK?'6人まで遊べる。部屋を作って、番号を友達に送ろう。とちゅうから入ってもOK。':'オンラインは、公開したサイトでだけ使えるよ。');$('mkR').disabled=$('jnR').disabled=!NETOK},
- key(k){if(this.typed===null)return;if(k==='けす')this.typed=this.typed.slice(0,-1);else if(k==='入る'){if(this.typed.length===4)this.join(this.typed);return}else if(this.typed.length<4)this.typed+=k;$('num').textContent=(this.typed+'----').slice(0,4)},
+ msg(s){$('rm').textContent=s;$('room').hidden=false},
+ init(){this.hid=this.me;$('rY').onclick=()=>{this.leave();$('room').hidden=true};
+  addEventListener('pagehide',()=>{if(online){this.ev({t:'bye'});this.beat(1)}});setInterval(()=>{if(online&&document.hidden)this.ev({t:'hb'})},4000);
+  setInterval(()=>this.beat(),10000);const h=location.hash.slice(1);if(NETOK&&/^\d{4,5}$/.test(h))setTimeout(()=>this.join(h),60)},
+ /* サーバー一覧に「まだ動いてる」と知らせる。フレンドには居場所を知らせる */
+ beat(bye){if(!online)return;const n=this.list().length+(bye?0:1);if(this.pub&&this.host)rpc('egg_beat',{c:this.code,n}).catch(()=>{});if(Acc.s&&(bye||(this.bt=(this.bt||0)+1)%2))rpc('egg_here',{t:Acc.s.t,r:bye?null:this.code}).catch(()=>{})},
  lib(){return window.supabase?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='supabase.js';s.onload=ok;s.onerror=()=>ng(Error('lib'));document.head.append(s)})},
  async connect(code){const tok=this.tok;await this.lib();if(tok!==this.tok)return false;this.sb=this.sb||window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:20}}});
-  const ch=this.ch=this.sb.channel('egg2-'+code,{config:{broadcast:{self:false,ack:false}}});ch.on('broadcast',{event:'m'},({payload})=>{if(ch===this.ch)this.got(payload)});
+  const ch=this.ch=this.sb.channel('egg3-'+code,{config:{broadcast:{self:false,ack:false}}});ch.on('broadcast',{event:'m'},({payload})=>{if(ch===this.ch)this.got(payload)});
   await new Promise((ok,ng)=>{const t=setTimeout(()=>ng(Error('timeout')),12000);ch.subscribe(st=>{if(st==='SUBSCRIBED'){clearTimeout(t);ok()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(t);ng(Error(st))}})});return tok===this.tok},
- fail(e){console.warn('online',e);this.leave();this.open();this.msg('サーバーにつながらなかった。少し待ってもう一回ためしてね。')},
- async make(){this.leave();const tok=this.tok;this.show('');this.msg('部屋を作ってる…');
+ fail(e){console.warn('online',e);this.leave();this.msg('サーバーにつながらなかった。少し待ってもう一回ためしてね。')},
+ start_(host,slot,hid){online=true;this.wait=false;this.host=host;this.hid=hid;this.slot=slot;begin();this.beat()},
+ async make(){this.leave();const tok=this.tok;this.msg('サーバーを作ってる…');
   try{for(let k=0;k<5;k++){this.code=String(Math.random()*10000|0).padStart(4,'0');this.taken=false;if(!await this.connect(this.code))return;this.up({t:'who'});await new Promise(r=>setTimeout(r,700));if(tok!==this.tok)return;if(!this.taken)break;this.sb.removeChannel(this.ch);this.ch=null}
-   if(!this.ch)throw Error('busy');online=true;this.host=true;this.hid=this.me;this.slot=0;begin();invite()}catch(e){if(tok===this.tok)this.fail(e)}},
- async join(code){this.leave();const tok=this.tok;this.code=code;this.show('');this.msg('部屋 '+code+' に入ってる…');this.wait=true;
-  try{if(!await this.connect(code))return;for(let k=0;k<7&&this.wait&&tok===this.tok;k++){this.up({t:'hi',u:Acc.name});await new Promise(r=>setTimeout(r,900))}
-   if(tok===this.tok&&this.wait){this.leave();this.open();this.msg('部屋 '+code+' が見つからない。番号を確かめてね。')}}catch(e){if(tok===this.tok)this.fail(e)}},
+   if(!this.ch)throw Error('busy');this.start_(true,0,this.me);invite()}catch(e){if(tok===this.tok)this.fail(e)}},
+ /* 番号のサーバーに入ってみる。入れたら true */
+ async try_(code,k0){this.leave();const tok=this.tok;this.code=code;this.wait=true;this.isFull=false;if(!await this.connect(code))return null;for(let k=0;k<k0&&this.wait&&!this.isFull&&tok===this.tok;k++){this.up({t:'hi',u:Acc.name});await new Promise(r=>setTimeout(r,900))}return tok!==this.tok?null:!this.wait},
+ async join(code){this.msg('サーバー '+code+' に入ってる…');try{const r=await this.try_(code,7);if(r===false){const f=this.isFull;this.leave();this.msg(f?'そのサーバーはもう満員。':'サーバー '+code+' が見つからない。番号を確かめてね。')}}catch(e){this.fail(e)}},
+ async random(){this.msg('サーバーをさがしてる…');const x=[];try{for(let k=0;k<4;k++){const j=await rpc('egg_match',{x});if($('room').hidden)return;if(!j.c)throw Error(j.e||'match');
+   if(j.new){this.leave();const tok=this.tok;this.code=j.c;if(!await this.connect(j.c)||tok!==this.tok)return;this.start_(true,0,this.me);feed('新しいサーバーに入った。ほかの人が来るのを待とう');return}
+   const r=await this.try_(j.c,5);if(r===null)return;if(r){feed('サーバーに入った！','#ffd23f');return}x.push(j.c);this.leave()}throw Error('none')}catch(e){this.fail(e)}},
  roster(){this.ev({t:'ros',l:[[this.me,this.slot,Acc.name],...this.list().map(p=>[p.id,p.slot,p.name])]},1)},
- add(id,slot,name){const p=this.peers[id]={id,slot,name:okName(name),last:performance.now(),rn:-1,es:new Set(),pc:null,dcE:null,dcS:null,A:null};if(this.me<id)this.offer(p);BOT[slot]=null;B[slot]={...newBase(0),id};return p},
- gone(id){const p=this.peers[id];if(!p)return;delete this.peers[id];if(p.pc)setTimeout(()=>p.pc.close(),200);toast(`${p.name||CNM[p.slot]}が帰った`);if(p.C&&p.C.k=='b'&&p.C.s===p.slot);B[p.slot]=null;if(window.p&&0);dropLost(p.slot);
-  if(id===this.hid)this.elect();if(this.host){fillBots(4);this.roster();this.world()}hud()},
+ add(id,slot,name){const p=this.peers[id]={id,slot,name:okName(name),last:performance.now(),rn:-1,es:new Set(),pc:null,dcE:null,dcS:null,A:null};if(this.me<id&&!this.pub)this.offer(p);B[slot]={...newBase(0),id};return p},
+ gone(id){const p=this.peers[id];if(!p)return;delete this.peers[id];if(p.pc)setTimeout(()=>p.pc.close(),200);feed(`${p.name||CNM[p.slot]}が帰った`);B[p.slot]=null;
+  if(id===this.hid)this.elect();if(this.host){this.roster();this.world()}hud()},
  elect(){const l=[[this.slot,this.me],...this.list().map(p=>[p.slot,p.id])].sort((a,b)=>a[0]-b[0]);this.hid=l[0][1];this.host=this.hid===this.me;if(this.host)takeOver()},
- leave(){this.tok++;this.wait=false;if(online)this.ev({t:'bye'});for(const p of this.list())if(p.pc){const c=p.pc;setTimeout(()=>c.close(),250)}this.peers={};if(this.ch){const c=this.ch;setTimeout(()=>this.sb.removeChannel(c),250)}this.ch=null;online=false;this.host=true;this.hid=this.me;this.slot=0;this.code='';if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}},
+ leave(){this.tok++;this.wait=false;if(online){this.ev({t:'bye'});this.beat(1)}for(const p of this.list())if(p.pc){const c=p.pc;setTimeout(()=>c.close(),250)}this.peers={};if(this.ch){const c=this.ch;setTimeout(()=>this.sb.removeChannel(c),250)}this.ch=null;online=false;this.host=true;this.hid=this.me;this.slot=0;this.code='';if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}},
  up(m){m.f=this.me;this.ch&&this.ch.send({type:'broadcast',event:'m',payload:m})},
  ev(m,all){m={...m,f:this.me,e:++this.en};const s=JSON.stringify(m);let rest=all;for(const p of this.list())if(p.dcE&&p.dcE.readyState==='open'){if(!all)p.dcE.send(s)}else rest=true;if(rest)this.up(m)},
  world(){this.ev({t:'world',n:NS.map(packN)});B.forEach((b,s)=>b&&sync(s))},
  got(m){if(!m||m.f===this.me||typeof m.t!=='string'||typeof m.f!=='string'||m.f.length!==8)return;
   if(m.t==='who'){if(online&&this.host)this.up({t:'taken',to:m.f});return}
   if(m.t==='taken'){if(m.to===this.me)this.taken=true;return}
-  if(m.t==='full'){if(m.to===this.me&&this.wait){this.leave();this.open();this.msg('その部屋はもう6人いる。')}return}
-  if(m.t==='hi'){if(!online||!this.host||this.wait)return;if(!this.peers[m.f]){const u=[this.slot,...this.list().map(p=>p.slot)];if(u.length>5){this.up({t:'full',to:m.f});return}let s=[0,1,2,3,4,5].find(s=>!B[s]);if(s===undefined)s=[0,1,2,3,4,5].find(s=>!u.includes(s));const q=this.add(m.f,s,m.u);toast(`${q.name||CNM[s]}が来た！`);sfx('win')}this.roster();setTimeout(()=>online&&this.world(),500);return}
+  if(m.t==='full'){if(m.to===this.me&&this.wait)this.isFull=true;return}
+  if(m.t==='hi'){if(!online||!this.host||this.wait)return;if(!this.peers[m.f]){const u=[this.slot,...this.list().map(p=>p.slot)];if(u.length>5){this.up({t:'full',to:m.f});return}const s=[0,1,2,3,4,5].find(s=>!u.includes(s));const q=this.add(m.f,s,m.u);feed(`${q.name||CNM[s]}が来た！`,CAP[s]);sfx('win');this.beat()}this.roster();setTimeout(()=>online&&this.world(),500);return}
   if(m.t==='ros'){if(!Array.isArray(m.l))return;const l=m.l.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[0].length===8&&isS(x[1])).slice(0,6),my=l.find(x=>x[0]===this.me);
-   if(this.wait){if(!my)return;this.wait=false;online=true;this.host=false;this.hid=m.f;this.slot=my[1];begin()}
+   if(this.wait){if(!my)return;this.start_(false,my[1],m.f)}
    else if(!online||m.f!==this.hid&&this.peers[this.hid]&&this.quiet(this.peers[this.hid])<8||this.host&&!(l[0]&&l.some(x=>x[0]===m.f&&x[1]<this.slot)))return;
    if(!my){lost();return}this.hid=m.f;this.host=false;let nw=0;for(const[id,s,n]of l)if(id!==this.me){if(!this.peers[id]){this.add(id,s,n);nw=1}else this.peers[id].name=okName(n)}
    for(const p of this.list())if(!l.some(x=>x[0]===p.id))this.gone(p.id);if(nw)setTimeout(()=>sync(this.slot),300);hud();return}
   const p=this.peers[m.f];if(!p)return;p.last=performance.now();if(m.e){if(p.es.has(m.e))return;p.es.add(m.e);if(p.es.size>400)p.es=new Set([...p.es].slice(200))}
-  const H=m.f===this.hid,okW=m.w===m.f||H&&/^b\d$/.test(m.w);
-  if(m.t==='sdp'){if(m.to===this.me)this.sdp(p,m.d)}
+  const H=m.f===this.hid;
+  if(m.t==='sdp'){if(m.to===this.me&&!this.pub)this.sdp(p,m.d)}
   else if(m.t==='s')this.state(p,m);
   else if(m.t==='bye')this.gone(m.f);
-  else if(m.t==='base'){if(!isS(m.s)||!Array.isArray(m.i)||!(m.s===p.slot||H&&m.b))return;const b=B[m.s]&&!!B[m.s].bot===!!m.b?B[m.s]:newBase(m.b),old=b.it;b.id=m.b?null:p.id;b.n=clamp(m.n|0,0,18);b.trp=Array.isArray(m.l)?m.l.filter(Number.isFinite).slice(0,4):[];b.it=Array.from({length:18},(_,j)=>okI(m.i[j]));if(m.s!==this.slot)B[m.s]=b;}
+  else if(m.t==='base'){if(!isS(m.s)||!Array.isArray(m.i)||m.s!==p.slot)return;const b=B[m.s]||newBase(0);b.id=p.id;b.n=clamp(m.n|0,0,18);b.it=Array.from({length:18},(_,j)=>okI(m.i[j]));if(m.s!==this.slot)B[m.s]=b;}
   else if(m.t==='world'&&H){if(Array.isArray(m.n))m.n.forEach((a,i)=>this.nst(i,a))}
   else if(m.t==='nst'&&H)this.nst(m.i,m.n);
-  else if(['steal','ret','got','trap'].includes(m.t)){if(okW&&isS(m.s)&&ownMe(m.s))owner(m)}
   else if(['take','putn','home'].includes(m.t)){if(this.host&&m.w===m.f)nestReq(m)}
-  else if(['okst','gave','no','hit'].includes(m.t)){if(m.to===this.me||this.host&&/^b\d$/.test(m.to)&&BOT[+m.to[1]])got1(m)}},
- nst(i,a){if(!NS[i]||!Array.isArray(a)||!Z[a[1]]||!isM(a[2])||!isW(a[6]))return;Object.assign(NS[i],{st:a[0]&3,z:a[1],m:a[2],by:a[3]||null,x:+a[4]||0,y:+a[5]||0,w:a[6],t:NS[i].t>0?NS[i].t:12});nestIs(i)},
+  else if(m.t==='hit'||m.t==='trap'){if(m.to===this.me)got1(m)}},
+ nst(i,a){if(!NS[i]||!Array.isArray(a)||!Z[a[1]]||!isM(a[2])||!isW(a[6]))return;Object.assign(NS[i],{st:a[0]&3,z:a[1],m:a[2],by:a[3]||null,x:+a[4]||0,y:+a[5]||0,w:a[6],t0:a[7]|0,t:NS[i].t>0?NS[i].t:12});spotted(i);nestIs(i)},
  rtc(p){return window.RTCPeerConnection?p.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}):null},
  wire(p,d){if(d.label==='e')p.dcE=d;else p.dcS=d;d.onmessage=e=>{if(this.peers[p.id]!==p)return;try{const m=JSON.parse(e.data);if(m.f===p.id)this.got(m)}catch(x){console.warn(x)}}},
  gathered:p=>new Promise(r=>{if(p.iceGatheringState==='complete')return r();const t=setTimeout(r,1800);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(t);r()}})}),
@@ -570,30 +580,27 @@ const Net={host:true,hid:null,slot:0,me:Math.random().toString(36).slice(2,10).r
  tick(dt){if(!online)return;for(const q of this.list()){const w=this.quiet(q);if(w>(q.id===this.hid?14:this.host?25:1e9)){this.gone(q.id);return}}
   const ps=this.list();if(!ps.length)return;this.sD-=dt;this.sB-=dt;const isD=p=>p.dcS&&p.dcS.readyState==='open'&&p.pc.connectionState==='connected',d=ps.filter(isD),b=ps.filter(p=>!isD(p)),doD=d.length&&this.sD<=0,doB=b.length&&this.sB<=0;if(!doD&&!doB)return;
   const R=v=>Math.round(v*100)/100,P=window.monkeyP(),A=(P,v)=>[R(P.x),R(P.y),R(P.vx),R(P.vy),P.f,P.on?1:0,P.climb||P.wall?1:0,P.wet?1:0,P.ang?1:0,P.atk>0?1:0,P.ac|0,P.dead?1:0,P.stn>0?1:0,P.vine?R(P.vine.a):9,P.vine?R(P.vine.w):0,P.gr?GK.indexOf(P.gr.k):-1,R(P.ba||0),P.joy>0?1:0],C=c=>c?[c.k==='b'?1:0,c.e?1:0,c.z,c.m,c.s??-1,c.j??-1,c.w]:0;
-  const m={t:'s',f:this.me,n:this.n++,a:A(P),c:C(P.C)};if(this.host)m.d=R(dayT);if(MOM)m.m=[MOM.z,R(MOM.x),R(MOM.y),R(MOM.sc),MOM.f,MOM.st];if(this.host)m.b=BOT.map((b,s)=>b?[s,A(b.P),C(b.P.C),b.hide?1:0]:0).filter(Boolean);
+  const m={t:'s',f:this.me,n:this.n++,a:A(P),c:C(P.C)};if(this.host)m.d=R(dayT);if(MOM)m.m=[MOM.z,R(MOM.x),R(MOM.y),R(MOM.sc),MOM.f,MOM.st,MOM.g];if(TRP.length)m.tp=TRP.map(q=>[q.x,q.y]);
   if(doD){this.sD=1/15;const s=JSON.stringify(m);for(const q of d)if(q.dcS.bufferedAmount<4000)q.dcS.send(s)}
-  if(doB){this.sB=[0,1/7,1/5,1/4,1/3,1/2][ps.length]||1/2;this.up(m)}},
+  if(doB){const nr=ps.some(q=>!q.A||Math.abs(q.A.x-P.x)<600&&Math.abs(q.A.y-P.y)<400),mv=Math.abs(P.vx)+Math.abs(P.vy)>5||P.atk>0||P.stn>0||P.C||MOM;this.sB=!nr?2:!mv?1.2:this.pub?1/5:[0,1/7,1/5,1/4,1/3,1/2][ps.length]||1/2;this.up(m)}},
  apply(P,a,c){if(!fin(a,18))return;P.nx=a[0];P.ny=a[1];if(P.x===undefined||P.fresh){P.x=a[0];P.y=a[1];P.fresh=0}P.vx=a[2];P.vy=a[3];P.f=a[4]<0?-1:1;P.on=a[5];P.climb=a[6];P.wet=a[7];P.ang=a[8]?P.ang||.1:0;if(a[9]&&!(P.atk>0)&&!P.ak){P.ac=a[10]%3;P.atk=P.atl=P.ac===2?.36:.25}P.ak=a[9];P.dead=a[11]?1:0;P.stn=a[12]?.3:Math.min(P.stn,.1);P.vine=a[13]<5?{a:a[13],w:a[14]}:null;P.gr=GK[a[15]]?{k:GK[a[15]]}:null;P.ba=a[16];P.bw=1;P.zv=a[2];P.joy=a[17]?.3:0;P.C=Array.isArray(c)&&Z[c[2]]&&isM(c[3])&&isW(c[6])?{k:c[0]?'b':'n',e:c[1]?1:0,z:c[2],m:c[3],s:c[4],j:c[5],w:c[6]}:null},
- state(p,m){if(!(m.n>p.rn))return;p.rn=m.n;if(!p.A)p.A=Object.assign(pose(p.slot,0,0),{fresh:1});this.apply(p.A,m.a,m.c);p.A.mom=Array.isArray(m.m)&&SP[m.m[0]]&&fin(m.m.slice(1),4)?{z:m.m[0],x:m.m[1],y:m.m[2],sc:clamp(m.m[3],1,5),f:m.m[4]<0?-1:1,st:String(m.m[5])}:null;
-  if(p.id===this.hid&&!this.host&&Number.isFinite(m.d)&&Math.abs(m.d-dayT)>1.5&&m.d>=0&&m.d<CYC)dayT=m.d;
-  if(p.id===this.hid&&!this.host&&Array.isArray(m.b))for(const x of m.b){if(!Array.isArray(x)||!isS(x[0])||x[0]===this.slot||!B[x[0]]||!B[x[0]].bot)continue;let b=BOT[x[0]];if(!b){b=BOT[x[0]]=newBot(x[0]);b.P.fresh=1}if(b.hide&&!x[3])b.P.fresh=1;b.hide=x[3]?1:0;this.apply(b.P,x[1],x[2])}}};
-/* 持っている物の元の持ち主が帰った */
-function dropLost(s){if(p.C&&p.C.k=='b'&&p.C.s===s){p.C=null;toast('持ち主が帰ったので、消えてしまった')}BOT.forEach(b=>{if(b&&b.P.C&&b.P.C.k=='b'&&b.P.C.s===s)b.P.C=null})}
-function takeOver(){B.forEach((b,s)=>{if(b&&b.bot){const o=BOT[s];if(o){o.m=o.P.C?'back':'home';o.t=5;o.P.nx=undefined}else BOT[s]=newBot(s)}});NS.forEach(n=>n.t=15);toast('ホストを引きついだ')}
-function lost(){const c=Net.code;Net.leave();begin();toast('通信が切れたので、ひとりの村にもどった')}
-function invite(){modal('部屋 '+Net.code,'この番号を友達に送ろう。入ってくるまでは、ボットと遊べる。',[['招待リンクを送る',async()=>{const url=location.href.split('#')[0]+'#'+Net.code;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'たまご泥棒',text:'たまご泥棒いっしょにやろう。部屋の番号は'+Net.code,url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);toast('リンクをコピーした')}catch(e){toast('番号を友達に伝えてね')}}],['はじめる',()=>{},'sub']])}
+ state(p,m){if(!(m.n>p.rn))return;p.rn=m.n;if(!p.A)p.A=Object.assign(pose(p.slot,0,0),{fresh:1});this.apply(p.A,m.a,m.c);p.A.mom=Array.isArray(m.m)&&SP[m.m[0]]&&fin(m.m.slice(1),4)?{z:m.m[0],x:m.m[1],y:m.m[2],sc:clamp(m.m[3],1,5),f:m.m[4]<0?-1:1,st:String(m.m[5]),g:m.m[6]|0}:null;p.tp=Array.isArray(m.tp)?m.tp.filter(q=>fin(q,2)).slice(0,3):[];if(!(p.A.x||p.A.y))p.A.fresh=1;
+  if(p.id===this.hid&&!this.host&&Number.isFinite(m.d)&&Math.abs(m.d-dayT)>1.5&&m.d>=0&&m.d<CYC)dayT=m.d;}};
+function takeOver(){NS.forEach(n=>n.t=20);feed('ホストを引きついだ')}
+function lost(){const c=Net.code;Net.leave();quit();Net.msg('通信が切れた。もう一回入ってね。')}
+function invite(){modal('サーバー '+Net.code,'この番号を友達に送ろう。フレンドなら、一覧からも入れる。',[['招待リンクを送る',async()=>{const url=location.href.split('#')[0]+'#'+Net.code;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'たまご泥棒',text:'たまご泥棒いっしょにやろう。サーバーの番号は'+Net.code,url});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(url);toast('リンクをコピーした')}catch(e){toast('番号を友達に伝えてね')}}],['はじめる',()=>{},'sub']])}
 
-/* ===== たまご・巣・盗み合い =====
-   BASE[s] … 村にある6つの巣の場所。 B[s] … その巣の中身（持ち主の端末が管理。ボットの巣はホストが管理）
-   NST[i] … ジャングルの卵の巣の場所。 NS[i] … いまの状態（ホストが管理） */
-const CAP=['#e2402f','#3b8cf0','#ffd23f','#4fbf4a','#f28ba8','#9a5ae0'],CNM=['赤','青','黄','緑','桃','紫'],BOTN=['ゴリ太','モン吉','バナナ丸','ウキ子','サル山','キキ'];
+/* ===== たまご・巣 =====
+   BASE … 村にある6つの基地。 B[s] … その中身（持ち主の端末が管理。ほかの人は盗めない）
+   NST[i] … ジャングルの卵の場所。 NS[i] … いまの状態（ホストが管理） */
+const CAP=['#e2402f','#3b8cf0','#ffd23f','#4fbf4a','#f28ba8','#9a5ae0'],CNM=['赤','青','黄','緑','桃','紫'];
 const BX=[410,425,440,465,480,495],VY=118*T,FY=f=>VY-4*T*f,SX=(s,j)=>BX[s]*T+30+(j%6)*36,SY=j=>FY(j/6|0),inB=(s,x)=>x>BX[s]*T+2&&x<(BX[s]+15)*T-2,inV=y=>y>79*T&&y<=VY+4;
 const ORD=[0,1,2,3,4,6,7,5,8,9,10,11,12,15,14],AP=[0,150,400,900,1800,9000,3500,5500,16000,28000,50000,90000,150000,0,400000,250000];
 const TN=['ふつう','レア','エピック','伝説','ミシック','シークレット','エターナル','ディバイン'],TC=['#ffffff','#8fe6ff','#ffb0cc','#ffb45a','#a9b6ff','#ff6a6a','#d8fff4','#ffe36a'],TW=[100,50,24,11,5,1.6,.5,.07],HT=[12,20,35,60,90,150,240,420];
 const tier=z=>{const p=Z[z][3];return p<=25?0:p<=35?1:p<=50?2:p<=80?3:p<=110?4:p<=140?5:p<=180?6:7};
 /* 大きさ w：0小 1ふつう 2大 3巨大 4超巨大　変異 m：下のビットの足し算（色は1つだけ、ほかは重ねられる） */
 const WN=['小さい','','大きい','巨大な','超巨大な'],WM=[.5,1,2.2,5,12],WS=[.94,.9,.76,.6,.45],WE=[.8,1,1.35,1.75,2.3],WA=[.75,1,1.3,1.65,2.1],WK=[.3,1,4,15,60];
-const MU=[[1,'銀',1.3,'#dfe8f2','卵がかえる時に6%で付く'],[2,'金',2.5,'#ffc81a','卵がかえる時に4%で付く。星のかけらでも付く'],[4,'虹',5,'','卵がかえる時に1%で付く。星のかけらで狙える'],[8,'月光',2.5,'#a9b8ff','夜のあいだ巣に置いた卵に25%で付く'],[16,'かみなり',4,'#fff25a','かみなり雲で、卵を持ったまま近くに雷が落ちると付く'],[32,'マグマ',3,'#ff6a2a','炎の火山で、卵を持ったまま火の玉か溶岩に当たると付く（卵は落とす）'],[64,'こおり',2,'#9ff0ff','雪の森で、卵を持ったまま12秒すごすと付く'],[128,'宇宙',8,'#c07aff','星のかけらを使うと、まれに付く']];
+const MU=[[1,'銀',1.3,'#dfe8f2','卵がかえる時に6%で付く'],[2,'金',2.5,'#ffc81a','卵がかえる時に4%で付く。星のかけらでも付く'],[4,'虹',5,'','卵がかえる時に1%で付く。星のかけらで狙える'],[8,'月光',2.5,'#a9b8ff','夜のあいだ基地に置いた卵に25%で付く'],[16,'かみなり',4,'#fff25a','かみなり雲で、卵を持ったまま近くに雷が落ちると付く'],[32,'マグマ',3,'#ff6a2a','炎の火山で、卵を持ったまま火の玉か溶岩に当たると付く（卵は落とす）'],[64,'こおり',2,'#9ff0ff','雪の森で、卵を持ったまま12秒すごすと付く'],[128,'宇宙',8,'#c07aff','星のかけらを使うと、まれに付く']];
 const mus=m=>MU.filter(q=>m&q[0]),isM=m=>Number.isInteger(m)&&m>=0&&m<256,isW=w=>Number.isInteger(w)&&w>=0&&w<5;
 const inc=o=>Math.max(1,Math.round(Math.max(1,(Z[o.z][3]/15)**1.8)*WM[o.w]*mus(o.m).reduce((a,q)=>a+q[2]-1,1)));
 const kg=o=>{const s=SP[o.z],k=s.width*s.height/14*WK[o.w];return k<10?k.toFixed(1):num(Math.round(k))},nameOf=o=>WN[o.w]+(o.m?mus(o.m).map(q=>q[1]).join('・')+'の':'')+(o.e?TN[tier(o.z)]+'の卵':Z[o.z][0]),hatchT=o=>Math.round(HT[tier(o.z)]*(1+(o.w-1)*.35));
@@ -602,13 +609,17 @@ const addM=(m,k)=>k<8?(m&~7)|Math.max(m&7,k):m|k;
 const num=n=>{n=Math.floor(n);return n<10000?String(n):n<1e8?(n/1e4).toFixed(n<1e6?1:0)+'万':(n/1e8).toFixed(1)+'億'};
 const POOL=BN.map((_,b)=>ZK.filter(z=>Z[z][2].includes(b)));
 function rollW(k=1){const q=Math.random()/k;return q<.012?4:q<.07?3:q<.24?2:q<.76?1:0}
-function roll(b,boss){const n=night(),wt=z=>{const t=tier(z);return(boss?[9,6,4,3,2,1,.25,.01][t]:TW[t])*(n&&t>4?5:1)},l=POOL[b].filter(z=>!boss||tier(z)>=Math.min(3,Math.max(...POOL[b].map(tier))-1));let r=Math.random()*l.reduce((a,z)=>a+wt(z),0);const z=l.find(z=>(r-=wt(z))<=0)||l[0];return{z,m:0,w:rollW(boss?2:1)}}
+const DIVP=[.0005,.004];                // ディバインの確率（ふつうの巣・主の巣）。夜は5倍
+function roll(b,boss){const k=night()?5:1,D=POOL[b].filter(z=>tier(z)==7);let l=POOL[b].filter(z=>tier(z)<7);if(D.length&&Math.random()<DIVP[boss?1:0]*k)return{z:D[Math.random()*D.length|0],m:0,w:rollW(boss?2:1)};
+ const wt=z=>{const t=tier(z);return(boss?[9,6,4,3,2,1,.3][t]:TW[t])*(t>4?1+(k-1)*.5:1)},mx=Math.max(...l.map(tier));if(boss)l=l.filter(z=>tier(z)>=Math.min(3,mx-1));let r=Math.random()*l.reduce((a,z)=>a+wt(z),0);const z=l.find(z=>(r-=wt(z))<=0)||l[0];return{z,m:0,w:rollW(boss?2:1)}}
 let dayT=0,STAR=[],star_=0;const DAY=240,CYC=300,night=()=>dayT>=DAY;
-let B=[],NS=[],BOT=[],MOM=null,CTX=null,online=false,warnT=0,syT=0,svT=0,fullT=0,HN=null,DR=null;
-const rate=b=>b.it.reduce((a,o)=>a+(o&&!o.e&&!o.by?inc(o):0),0);
+let TRP=[],trT=0,rq_=[],B=[],NS=[],MOM=null,CTX=null,online=false,warnT=0,syT=0,svT=0,fullT=0,HN=null,DR=null;
+const rate=b=>b.it.reduce((a,o)=>a+(o&&!o.e?inc(o):0),0);
+/* インデックスのごほうび：1種ごとに収入+1%、エリアを全部そろえると足+3% */
+const idxN=()=>Object.keys(S.zoo).length,areaN=()=>POOL.filter((l,b)=>b!=13&&l.every(z=>S.zoo[z])).length,gainS=()=>rate(mineB())*(1+idxN()*.01);
 const mineB=()=>B[Net.slot],who=()=>Net.me,ownMe=s=>B[s]&&(B[s].bot?Net.host:s===Net.slot);
-const act=id=>id===Net.me?p:/^b\d$/.test(id)?(BOT[+id[1]]&&!BOT[+id[1]].hide?BOT[+id[1]].P:null):Net.peers[id]?Net.peers[id].A:null;
-const actName=id=>/^b\d$/.test(id)?BOTN[+id[1]]:Net.peers[id]?Net.peers[id].name||CNM[Net.peers[id].slot]:id===Net.me?'自分':'だれか';
+const act=id=>id===Net.me?p:Net.peers[id]?Net.peers[id].A:null;
+const actName=id=>Net.peers[id]?Net.peers[id].name||CNM[Net.peers[id].slot]:id===Net.me?'自分':'だれか';
 const pose=(s,x,y)=>({x,y,vx:0,vy:0,f:1,on:1,t:Math.random()*5,wt:0,atk:0,atl:.25,ac:0,snap:0,sq:0,idle:0,joy:0,dead:0,ang:0,climb:0,wall:0,wet:0,skid:0,stn:0,vine:null,gr:null,sl:s,C:null});
 /* ひとつの物（卵か動物）を描く */
 const TI={};function tint(k,c,a){const n=k+c;if(TI[n])return TI[n];const s=SP[k],q=document.createElement('canvas');q.width=s.width;q.height=s.height;const g=q.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=a;g.fillStyle=c;g.fillRect(0,0,q.width,q.height);return TI[n]=q}
@@ -619,130 +630,110 @@ function drawIt(o,x,y,f,k=1){k*=(o.e?WE:WA)[o.w];const s=img(o),w=s.width*k,h=s.
 /* ---- 巣の中身のやりとり ---- */
 const packI=o=>o?[o.e?1:0,o.z,o.m,Math.ceil(o.t||0),o.by||'',o.w]:0;
 const okI=a=>Array.isArray(a)&&Z[a[1]]&&isM(a[2])?{e:a[0]?1:0,z:a[1],m:a[2],w:isW(a[5])?a[5]:1,t:clamp(+a[3]||0,0,1200),by:typeof a[4]=='string'&&a[4]?a[4].slice(0,12):null}:null;
-const baseMsg=s=>({t:'base',s,n:B[s].n,l:B[s].trp,i:B[s].it.map(packI),b:B[s].bot?1:0});
+const baseMsg=s=>({t:'base',s,n:B[s].n,i:B[s].it.map(packI),b:B[s].bot?1:0});
 function sync(s){if(online&&ownMe(s))Net.ev(baseMsg(s))}
-function newBase(bot){return{it:Array(18).fill(null),n:6,trp:[],cd:0,bot:bot?1:0,on:1}}
+function newBase(bot){return{it:Array(18).fill(null),n:6,bot:bot?1:0,on:1}}
 const freeJ=b=>{for(let j=0;j<b.n;j++)if(!b.it[j])return j;return-1};
-function put(s,o){const b=B[s];let j=freeJ(b);if(j<0&&b.bot)j=b.it.slice(0,b.n).reduce((m,o,i)=>o&&!o.by&&(m<0||inc(o)<inc(b.it[m]))?i:m,-1);if(j<0)return-1;b.it[j]={e:o.e,z:o.z,m:o.m,w:o.w,t:o.e?hatchT(o):0,by:null,bt:0};sync(s);return j}
-/* 巣の持ち主あての頼みごと */
-function ask(s,m){m.s=s;if(ownMe(s))owner(m);else Net.ev(m)}
-function tell(to,m){m.to=to;if(to===Net.me||/^b/.test(to)&&Net.host)got1(m);else Net.ev(m)}
-function owner(m){const b=B[m.s];if(b&&m.t=='trap'){const i=b.trp.findIndex(x=>Math.abs(x-m.x)<12);if(i>=0){b.trp.splice(i,1);b.cd=15;sync(m.s);if(m.s===Net.slot){warn(`${actName(m.w)}がわなにかかった！`);sfx('win')}}return}const o=b&&b.it[m.j];if(!o)return;
- if(m.t=='steal'){if(!o.e||o.by)return tell(m.w,{t:'no'});o.by=m.w;o.bt=0;sync(m.s);tell(m.w,{t:'okst',s:m.s,j:m.j,i:packI(o)});
-  if(m.s===Net.slot){warn(`${actName(m.w)}が${nameOf(o)}を盗んだ！`);sfx('alarm')}else if(b.bot){const g=BOT[m.s];if(g&&!g.hide&&!g.C&&g.P.stn<=0){g.m='chase';g.t=13;g.tg=m.w;say('どろぼう！',g.P.x,g.P.y-32,'#ff8a7a')}}}
- else if(o.by!==m.w)return;
- else if(m.t=='ret'){o.by=null;sync(m.s);if(m.s===Net.slot){toast(`${nameOf(o)}がもどってきた`);sfx('win');$('warn').hidden=true}}
- else if(m.t=='got'){b.it[m.j]=null;sync(m.s);tell(m.w,{t:'gave',i:packI(o)});if(m.s===Net.slot){toast(`${nameOf(o)}を盗まれた…`);sfx('die');$('warn').hidden=true;save()}}}
-/* 自分（かボット）あての返事 */
-function got1(m){const bt=/^b\d$/.test(m.to)?BOT[+m.to[1]]:null;
- if(m.t=='okst'){const o=okI(m.i);if(!o)return;const C={k:'b',s:m.s,j:m.j,e:o.e,z:o.z,m:o.m,w:o.w};if(bt){bt.P.C=C;bt.m='back'}else if(p.dead||p.C)ask(m.s,{t:'ret',j:m.j,w:who()});else{p.C=C;sfx('grab');toast(`${nameOf(o)}を盗んだ。自分の巣まで走れ！`)}}
- else if(m.t=='gave'){const o=okI(m.i);if(!o)return;if(bt){bt.P.C=null;put(+m.to[1],o)}else{p.C=null;if(put(Net.slot,o)<0)S.coin+=inc(o)*30;else{S.st++;p.joy=1.4;sfx('win');toast(`${nameOf(o)}はもうきみのもの！`)}hud();save()}}
- else if(m.t=='no'&&!bt)toast('その卵はもう盗めない');
- else if(m.t=='hit'){if(bt)botHit(bt,m.d);else onHit(m.d,m.f)}}
+const place=(o)=>({e:o.e,z:o.z,m:o.m,w:o.w,t:o.e?hatchT(o):0,by:null});
+function put(s,o){const b=B[s],j=freeJ(b);if(j<0)return-1;b.it[j]=place(o);sync(s);return j}
+/* 運んできた卵を置く（j を指定すると、そこの動物と入れかえ） */
+function deliver(j){const C=p.C,b=mineB();if(!C)return;if(j===undefined){if(put(Net.slot,C)<0)return}else{const o=b.it[j];if(o)S.coin+=sellV(o);b.it[j]=place(C);sync(Net.slot)}p.C=null;req({t:'home',i:C.i,w:who()});S.eg++;p.joy=1.2;sfx('win');toast(`${nameOf(C)}を基地に置いた。${hatchT(C)}秒でかえる`);hud();save()}
+const sellV=o=>inc(o)*30*(o.e?.5:1)|0;
+function tell(to,m){m.to=to;if(to===Net.me)got1(m);else Net.ev(m)}
+function got1(m){if(m.t=='hit')onHit(m.d,m.f);else if(m.t=='trap'){const i=TRP.findIndex(q=>Math.abs(q.x-m.x)<12);if(i>=0){TRP.splice(i,1);feed(`${actName(m.f)}がきみのわなにかかった！`,'#ffd23f');sfx('win')}}}
+/* 画面の左に出るお知らせ */
+function feed(s,c,big){const f=$('feed'),d=document.createElement('div');d.textContent=s;d.style.color=c||'';if(big)d.className='big_';f.prepend(d);while(f.children.length>4)f.lastChild.remove();setTimeout(()=>d.remove(),big?11000:7000)}
+/* ミシック以上（そのエリアでめずらしいもの）が巣に出たら、音と一緒に知らせる */
+const SHARE=POOL.map(l=>{const t=l.reduce((a,z)=>a+TW[tier(z)],0);return Object.fromEntries(l.map(z=>[z,TW[tier(z)]/t]))});
+const rare=(i,n)=>{const t=tier(n.z);return t>5||t>3&&SHARE[NST[i].b][n.z]<.09};
+function spotted(i){const n=NS[i],k=n.z+n.w+'/'+n.t0;if(n.st!=0||n.sn===k)return;n.sn=k;if(!rare(i,n))return;if(!rq_.length)setTimeout(()=>{const l=rq_.sort((a,b)=>tier(b.z)-tier(a.z)||b.w-a.w).slice(0,3);rq_=[];if(mode=='title')return;l.reverse().forEach(q=>feed(`${WN[q.w]}${TN[tier(q.z)]}の卵が「${BN[q.b]}」に出ました！`,TC[tier(q.z)],1));if(l.length)chime(tier(l[l.length-1].z))},350);rq_.push({z:n.z,w:n.w,b:NST[i].b})}
+function chime(t){if(!ac||mute)return;const s=[523,659,784,1046,1318,1568,2093].slice(0,t>=7?7:t>=6?6:t>=5?5:4);s.forEach((f,i)=>{tone(f,ac.currentTime+i*.11,.45,.28,'triangle');if(t>5)tone(f*1.5,ac.currentTime+i*.11,.4,.12,'square')})}
 function warn(s){$('warn').textContent=s;$('warn').hidden=false;warnT=9}
-/* 落とす：盗んだ物は持ち主へ、野生の卵は地面に転がる */
-function dropC(P=p,id=who()){const C=P.C;if(!C)return;P.C=null;puff(P.x,P.y-22,'#fff',8,80);
- if(C.k=='b')ask(C.s,{t:'ret',j:C.j,w:id});else if(C.i>=0){let y=Math.floor((P.y-6)/T),ok=0;for(let q=0;q<16;q++,y++){const v=at(P.x/T|0,y);if(v==1||v==2){ok=1;break}if(v>2)break}req({t:'putn',i:C.i,x:Math.round(P.x),y:ok?y*T:0,m:C.m,w:id})}
- if(P===p){hud();toast(C.k=='b'?'取り返された！':'卵を落とした！')}}
+/* 落とした卵は地面に転がって、だれでも拾える */
+function dropC(){const P=p,C=P.C;if(!C)return;P.C=null;puff(P.x,P.y-22,'#fff',8,80);let y=Math.floor((P.y-6)/T),ok=0;for(let q=0;q<16;q++,y++){const v=at(P.x/T|0,y);if(v==1||v==2){ok=1;break}if(v>2)break}req({t:'putn',i:C.i,x:Math.round(P.x),y:ok?y*T:0,m:C.m,w:who()});hud();toast('卵を落とした！')}
+/* 番人につかまった：ふっとばされて、卵は巣にもどる */
+function caught(d){const P=p,C=P.C;P.vine=P.gr=null;P.climb=0;P.on=0;P.vx=d*270;P.vy=-300;P.stn=1.2;P.vcd=.5;P.inv=1.6;sk=.35;sfx('ko');puff(P.x,P.y-12,'#ffd23f',18,130);if(C){P.C=null;req({t:'putn',i:C.i,x:0,y:0,w:who()})}hud();toast('番人につかまった！卵は巣にもどった')}
 function onHit(d,f){if(p.inv>0||p.dead||mode=='title')return;p.vine=null;p.gr=null;p.climb=0;p.on=0;p.vx=(d>0?1:-1)*230;p.vy=-210;p.stn=.6;p.vcd=.4;p.inv=1.2;sk=.2;sfx('hit');puff(p.x,p.y-12,'#ffd23f',12,110);dropC()}
 /* ---- ジャングルの卵（ホストが管理） ---- */
 function req(m){if(Net.host)nestReq(m);else Net.ev(m)}
-const packN=n=>[n.st,n.z,n.m,n.by||'',Math.round(n.x),Math.round(n.y),n.w];
-function nset(i,o){Object.assign(NS[i],o);if(online)Net.ev({t:'nst',i,n:packN(NS[i])});nestIs(i)}
-function fresh_(i){return{st:0,by:null,x:NST[i].x,y:NST[i].y,t:0,...roll(NST[i].b,NST[i].boss)}}
+const packN=n=>[n.st,n.z,n.m,n.by||'',Math.round(n.x),Math.round(n.y),n.w,n.t0|0];
+function nset(i,o){Object.assign(NS[i],o);spotted(i);if(online)Net.ev({t:'nst',i,n:packN(NS[i])});nestIs(i)}
+function fresh_(i){return{st:0,by:null,x:NST[i].x,y:NST[i].y,t:0,t0:Math.random()*1e6|0,...roll(NST[i].b,NST[i].boss)}}
 function nestReq(m){const n=NS[m.i];if(!n)return;if(m.t=='take'){if(n.st==0||n.st==2){n.was=n.st;nset(m.i,{st:1,by:m.w})}}else if(n.st!=1||n.by!==m.w)return;else if(m.t=='putn')nset(m.i,m.y?{st:2,by:null,x:+m.x,y:+m.y,t:14,m:isM(m.m)?m.m:n.m}:{st:0,by:null,x:NST[m.i].x,y:NST[m.i].y});else if(m.t=='home')nset(m.i,{st:3,by:null,t:NST[m.i].boss?120:60})}
 /* 巣の状態が変わったとき（自分が取れたなら持つ） */
 function nestIs(i){const n=NS[i];if(n.st==1&&n.by===who()&&!(p.C&&p.C.i===i)){if(p.dead||p.C)return req({t:'putn',i,x:n.x,y:n.y,w:who()});p.C={k:'n',i,e:1,z:n.z,m:n.m,w:n.w};p.ice=0;sfx('grab');hud();
-  const N=NST[i];if(!MOM||MOM.g!==N.g){const z=BS[N.b][1],s=SP[z],sc=N.boss?BS_SC(z):momSc(z),G=NG[N.g];MOM={i,g:N.g,z,sc,boss:N.boss,w:s.width*sc,h:s.height*sc,x:G.x+30+s.width*sc/2,y:G.y,st:'wake',t:0,f:1,cd:1.5}}else{MOM.i=i;MOM.st='chase';MOM.t=0}
-  toast(NST[i].boss?`${BS[NST[i].b][0].split('　')[1]}が起きた！にげろ！`:`${nameOf(p.C)}（${kg(p.C)}kg）をとった。キャンプへ走れ！`)}}
+  const N=NST[i];if(!MOM||MOM.g!==N.g){const z=BS[N.b][1],s=SP[z],sc=N.boss?BS_SC(z):momSc(z),G=NG[N.g];MOM={i,g:N.g,z,sc,fl:BS[N.b][2],boss:N.boss,w:s.width*sc,h:s.height*sc,x:homeX(G),y:G.y,vx:0,vy:0,on:1,jt:0,st:'wake',t:0,f:1}}else if(MOM.st!='trap'){MOM.i=i;MOM.st='chase';MOM.t=0}
+  toast(`${nameOf(p.C)}（${kg(p.C)}kg）をとった。${NST[i].boss?BS[NST[i].b][0].split('　')[1]:'番人'}が起きた、キャンプへ走れ！`)}}
 const BS_SC=z=>{const w=SP[z].width;return w>22?2.3:w>15?3:4},momSc=z=>clamp(40/SP[z].width,1.4,2.6);
-function mom(dt){const m=MOM;if(!m)return;m.t+=dt;m.cd-=dt;const dx=p.x-m.x,dy=p.y-m.y+(Z[m.z]&&Z[m.z][1]=='fly'?-4:0),d=Math.hypot(dx,dy)||1,to=s=>{m.st=s;m.t=0},v=((m.boss?102:84)+ORD.indexOf(NST[m.i].b)*5)*(night()?1.1:1);
- const has=p.C&&p.C.k=='n'&&p.C.i===m.i;if(!has&&m.st!='back')to('back');
- if(m.st=='wake'){if(m.t>.7){to('chase');sfx('roar');sk=m.boss?.5:.2}}
- else if(m.st=='chase'){m.f=dx>0?1:-1;const q=Math.min(d,v*dt);m.x+=dx/d*q;m.y+=dy/d*q;if(d<105&&m.cd<=0)to('tele');if(d>430||m.t>(m.boss?26:18)){to('back');toast('親をまいた。キャンプから村へ帰ろう')}}
- else if(m.st=='tele'){m.f=dx>0?1:-1;if(m.t>.45){m.ax=dx/d;m.ay=dy/d;to('rush')}}
- else if(m.st=='rush'){m.x+=m.ax*270*dt;m.y+=m.ay*270*dt;if(m.t>.5){to('tired');m.cd=2.2}}
- else if(m.st=='tired'||m.st=='stun'){if(m.t>(m.st=='stun'?(m.boss?.8:1.7):.9)){m.st='chase';m.t=4}}
- else if(m.st=='back'){m.y-=20*dt;if(m.t>1.2){MOM=null;return}}
- if(['chase','rush'].includes(m.st)&&Math.abs(dx)<m.w*.36+5&&p.y-8<m.y&&p.y>m.y-m.h*.85&&p.inv<=0)hurt(Math.sign(dx)||1)}
+/* 番人の寝場所：巣のとなりの、ちゃんと立てる所 */
+function homeX(G){if(G.hx)return G.hx;for(const d of[38,-38,26,-26,14])if(!box(G.x+d,G.y)&&[-4,4].every(a=>at((G.x+d+a)/T|0,G.y/T|0)==1))return G.hx=G.x+d;return G.hx=G.x}
+/* 番人は地面を歩き、段差やかべはよじのぼり、すき間は跳ぶ。飛べる番人は空を飛ぶ（かべは通れない） */
+function walk(m,tx,ty,v,dt){const dx=tx-m.x,dy=ty-m.y;let d=Math.abs(dx)>5?Math.sign(dx):0;m.alt=(m.alt||0)-dt;m.jt-=dt;m.dr=(m.dr||0)-dt;if(m.alt>0)d=m.ad;if(d)m.f=d;if(box(m.x,m.y))for(let q=1;q<40;q++)if(!box(m.x,m.y-q)){m.y-=q;break}
+ if(m.fl){const h=Math.hypot(dx,dy-6)||1,nx=m.x+dx/h*v*dt;if(!box(nx,m.y)){m.x=nx;if(m.alt<=0)m.up=0}else if(!m.up)m.up=dy<=0?-1:1;const ny=m.y+(m.up?m.up*v:(dy-6)/h*v)*dt;if(!box(m.x,ny))m.y=ny;else if(m.up){m.up*=-1;m.alt=.5;m.ad=-m.f}m.wk=(m.wk||0)+dt*8;return}
+ const wet=at(m.x/T|0,(m.y-8)/T|0)==3;m.vx+=clamp(d*v-m.vx,-1100*dt,1100*dt);const nx=m.x+m.vx*dt;let wall=0;if(!box(nx,m.y))m.x=nx;else{m.vx=0;wall=1}
+ if(wall&&d)m.vy=-v*.95;else if(wet)m.vy=clamp(dy*3,-v*.7,v*.7);else m.vy=Math.min(340,m.vy+780*dt);
+ const oy=m.y;m.y+=m.vy*dt;m.on=0;
+ if(m.vy<0){if(box(m.x,m.y)){m.y=oy;m.vy=0;if(wall){m.alt=.7;m.ad=-d}}}else{const r0=Math.floor(m.y/T);for(const a of[-5,4]){const q=at(Math.floor((m.x+a)/T),r0);if(q==1||q==2&&m.dr<=0&&oy<=r0*T+2){m.y=r0*T;m.on=1;m.vy=0}}}
+ if(m.on){const X=m.x/T|0,Y=m.y/T|0,g=x=>{for(let q=0;q<3;q++){const k=at(x,Y+q);if(k==1||k==2)return 1}return 0};if(d&&dy<50&&!g(X+d)&&m.jt<=0){m.vy=-330;m.vx=d*v*1.25;m.jt=.4}else if(dy<-26&&Math.abs(dx)<90&&m.jt<=0){m.vy=-345;m.jt=.9}else if(dy>30&&at(X,Y)==2)m.dr=.25;if(Math.abs(m.vx)>40){m.wk=(m.wk||0)+dt*v/9;if(Math.random()<dt*9)FX.push({x:m.x-m.f*m.w*.2,y:m.y-2,vx:-m.f*20,vy:-18,l:.3,c:'#ffffff88'})}}}
+function mom(dt){const m=MOM;if(!m)return;m.t+=dt;const G=NG[m.g],b=G.b,has=!p.dead&&p.C&&NST[p.C.i].g===m.g,to=s=>{m.st=s;m.t=0},v=((m.boss?104:90)+ORD.indexOf(b)*6)*(night()?1.08:1);
+ if(m.st=='wake'){if(m.t>.75){to(has?'chase':'back');sfx('roar');if(m.boss)sk=.4}return}
+ if(m.st=='trap'){if(m.t>3)to('chase');return}
+ if(m.st=='chase'){if(!has)to('back');else if(Math.hypot(p.x-m.x,p.y-m.y)>520||m.t>45||bio(m.x/T|0,(m.y-8)/T|0)!=b&&bio(p.x/T|0,(p.y-8)/T|0)!=b){to('back');toast('番人があきらめた。キャンプから村へ帰ろう')}
+  else{walk(m,p.x,p.y,v,dt);const q=TRP.findIndex(q=>Math.abs(q.x-m.x)<12&&Math.abs(q.y-m.y)<14);if(q>=0){TRP.splice(q,1);to('trap');sfx('smash');puff(m.x,m.y-6,'#d5dae2',14,100);return}
+   if(Math.abs(p.x-m.x)<Math.min(26,m.w*.32)+5&&p.y-6<m.y+4&&p.y>m.y-Math.max(20,m.h*.8)&&p.stn<=0){caught(Math.sign(p.x-m.x)||1);to('back')}}}
+ else{walk(m,homeX(G),G.y,v*.6,dt);if(Math.abs(m.x-homeX(G))<8&&Math.abs(m.y-G.y)<20||m.t>14)MOM=null}}
 /* ---- 1歩ごと ---- */
 function eggs(dt){const P=p,me=mineB();if(!me)return;
- S.coin+=rate(me)*dt;S.tp+=dt;sky(dt);
- B.forEach((b,s)=>{if(!b)return;b.cd-=dt;if(ownMe(s))b.it.forEach((o,j)=>{if(!o)return;if(o.by){o.bt=(o.bt||0)+dt;const a=act(o.by);if(o.bt>1.5&&(!a||o.by!==who()&&!(a.C&&a.C.k=='b'&&a.C.s===s&&a.C.j===j)&&o.bt>6)||o.bt>90){o.by=null;sync(s)}return}
-   if(o.e){o.t-=dt;if(o.t<=0){o.e=0;const q=Math.random();o.m=addM(o.m,q<.01?4:q<.05?2:q<.11?1:0);if(s===Net.slot){const nw=!S.zoo[o.z];S.zoo[o.z]=1;S.mu|=o.m;toast(`${nameOf(o)}が生まれた！ 毎秒${inc(o)}コイン${nw?'（図鑑に登録）':''}`);sfx('win');puff(SX(s,j),SY(j)-10,'#ffd23f',18,110);if(tier(o.z)>4)sk=.5;hud();save()}sync(s)}}})});
- warnT-=dt;if(warnT<=0&&!$('warn').hidden&&!me.it.some(o=>o&&o.by))$('warn').hidden=true;
- syT-=dt;if(syT<=0){syT=6;B.forEach((b,s)=>b&&sync(s))}
+ S.coin+=gainS()*dt;S.tp+=dt;sky(dt);
+ me.it.forEach((o,j)=>{if(!o||!o.e)return;o.t-=dt;if(o.t<=0){o.e=0;const q=Math.random();o.m=addM(o.m,q<.01?4:q<.05?2:q<.11?1:0);const nw=!S.zoo[o.z],a0=areaN();S.zoo[o.z]=(S.zoo[o.z]||0)|256|o.m;S.mu|=o.m;toast(`${nameOf(o)}が生まれた！ 毎秒${num(inc(o))}コイン${nw?'（インデックスに登録）':''}`);sfx('win');if(areaN()>a0)feed('エリアのインデックスをそろえた！足の速さ+3%','#ffd23f',1);puff(SX(Net.slot,j),SY(j)-10,'#ffd23f',18,110);if(tier(o.z)>4){sk=.5;chime(tier(o.z))}hud();save();sync(Net.slot)}});
+ B.forEach((q,s)=>{if(q&&s!==Net.slot)for(const o of q.it)if(o&&o.e)o.t=Math.max(0,o.t-dt)});
+ syT-=dt;if(syT<=0){syT=Net.pub?20:7;sync(Net.slot)}
  svT-=dt;if(svT<=0){svT=4;hud();save()}
+ trT-=dt;for(const q of TRP)q.t-=dt;TRP=TRP.filter(q=>q.t>0);
  mom(dt);if(P.dead)return;
- if(Net.host){NS.forEach((n,i)=>{if(n.st==3&&(n.t-=dt)<=0)nset(i,fresh_(i));else if(n.st==2&&(n.t-=dt)<=0)nset(i,{st:0,x:NST[i].x,y:NST[i].y});else if(n.st==1&&!act(n.by))nset(i,{st:0,by:null,x:NST[i].x,y:NST[i].y})});for(const b of BOT)if(b)botTick(b,dt)}
- else for(const b of BOT)if(b)glide(b.P,dt);
+ if(Net.host)NS.forEach((n,i)=>{if(n.st==3&&(n.t-=dt)<=0)nset(i,fresh_(i));else if(n.st==2&&(n.t-=dt)<=0)nset(i,{st:0,x:NST[i].x,y:NST[i].y});else if(n.st==1&&!act(n.by)&&!(Net.peers[n.by]))nset(i,{st:0,by:null,x:NST[i].x,y:NST[i].y})});
  for(const q of Net.list())if(q.A)glide(q.A,dt);
  fullT-=dt;
- // 村：巣に入れる・カギのかかった巣からはじかれる
- if(inV(P.y)){for(let s=0;s<6;s++){const b=B[s];if(!b||!inB(s,P.x))continue;
-   if(s===Net.slot){if(P.C&&!P.C.q){const C=P.C;if(C.k=='b'){C.q=1;C.wt=nowT;ask(C.s,{t:'got',j:C.j,w:who()})}
-      else if(freeJ(me)<0){if(fullT<=0){fullT=3;toast('巣がいっぱい。どれか売るか、「巣」で広げよう')}}
-      else{P.C=null;put(s,C);req({t:'home',i:C.i,w:who()});S.eg++;P.joy=1.2;sfx('win');toast(`${nameOf(C)}を巣に置いた。${hatchT(C)}秒でかえる`);hud();save()}}}
-   else if(P.inv<=0&&P.y>VY-12){const x=b.trp.find(x=>Math.abs(x-P.x)<9);if(x!==undefined){b.trp=b.trp.filter(q=>q!==x);P.stn=3;P.vx=0;P.inv=.4;sfx('smash');puff(x,VY-6,'#d5dae2',12,90);dropC();toast('わなにかかった！3秒動けない');ask(s,{t:'trap',x,w:who()})}}}}
- if(P.C&&P.C.q&&nowT-P.C.wt>5)P.C=null}
+ if(P.C&&P.stn<=0&&P.inv<=0)for(const q of Net.list()){const x=(q.tp||[]).find(x=>Math.abs(x[0]-P.x)<10&&Math.abs(x[1]-P.y)<12);if(x){q.tp=q.tp.filter(z=>z!==x);P.stn=3;P.vx=0;sfx('smash');puff(x[0],x[1]-6,'#d5dae2',12,90);dropC();toast(`${actName(q.id)}のわなにかかった！3秒動けない`);tell(q.id,{t:'trap',x:x[0]});break}}
+ if(P.C&&inV(P.y)&&BI==13&&inB(Net.slot,P.x)){if(freeJ(me)>=0)deliver();else if(fullT<=0){fullT=4;toast('基地がいっぱい。入れかえたい動物の前でボタンを押そう')}}}
 /* 昼と夜（5分で1周、さいごの1分が夜）・星のかけら・環境の変異 */
 function sky(dt){const o=dayT;dayT+=dt;if(o<DAY&&dayT>=DAY){star_=0;sfx('roar');toast('夜になった。巣の卵が入れかわり、レアが出やすい！')}
  if(Net.host&&o<DAY&&dayT>=DAY)refill();
  if(dayT>=CYC){dayT-=CYC;const l=mineB().it.filter(o=>o&&o.e&&!o.by&&!(o.m&8)&&Math.random()<.25);l.forEach(o=>o.m|=8);if(l.length){S.mu|=8;sync(Net.slot)}toast(l.length?`朝がきた。卵${l.length}つに月光の変異が付いた！`:'朝がきた');save()}
  if(night()){const q=[6,24,42];if(star_<3&&dayT-DAY>q[star_]){star_++;STAR.push({x:clamp(p.x+(Math.random()-.5)*220,20,WW*T-20),y:cam.y-20,g:0,t:0});sfx('trick')}}
- for(const s of STAR){s.t+=dt;if(!s.g){s.y+=150*dt;const v=at(s.x/T|0,s.y/T|0);if((v==1||v==2)&&s.y>p.y-90){s.g=1;s.y=(s.y/T|0)*T}if(s.y>p.y+260)s.t=99}if(Math.hypot(s.x-p.x,s.y-p.y+8)<22){s.t=99;S.star++;sfx('win');puff(s.x,s.y,'#ffe36a',16,110);toast('星のかけらを拾った。巣の卵に使える');hud();save()}}STAR=STAR.filter(s=>s.t<40);
+ for(const s of STAR){s.t+=dt;if(!s.g){s.y+=150*dt;const v=at(s.x/T|0,s.y/T|0);if((v==1||v==2)&&s.y>p.y-90){s.g=1;s.y=(s.y/T|0)*T}if(s.y>p.y+260)s.t=99}if(Math.hypot(s.x-p.x,s.y-p.y+8)<22){s.t=99;S.star++;sfx('win');puff(s.x,s.y,'#ffe36a',16,110);toast('星のかけらを拾った。基地の卵に使える');hud();save()}}STAR=STAR.filter(s=>s.t<40);
  if(p.C&&p.C.k=='n'&&BI==6){p.ice=(p.ice||0)+dt;if(p.ice>12)env(64)}}
 function env(k){const C=p.C;if(!C||C.k!='n'||C.m&k)return;C.m=addM(C.m,k);S.mu|=k;const q=MU.find(q=>q[0]==k);sfx('gem');puff(p.x,p.y-24,q[3],20,120);toast(`卵に「${q[1]}」の変異が付いた！ 収入アップ`)}
-function refill(){NS.forEach((n,i)=>{if(n.st==0||n.st==3)Object.assign(n,fresh_(i))});if(online)Net.ev({t:'world',n:NS.map(packN)});rareCall()}
-function rareCall(){const l=NS.map((n,i)=>[n,i]).filter(([n])=>n.st==0&&tier(n.z)>=6).sort((a,b)=>tier(b[0].z)-tier(a[0].z))[0];if(l)setTimeout(()=>toast(`${TN[tier(l[0].z)]}の卵が「${BN[NST[l[1]].b]}」に出た！`),2600)}
+function refill(){NS.forEach((n,i)=>{if(n.st==0||n.st==3)Object.assign(n,fresh_(i))});if(online)Net.ev({t:'world',n:NS.map(packN)});NS.forEach((n,i)=>spotted(i))}
 /* ほかの人の猿をなめらかに */
 function glide(P,dt){P.t+=dt;P.stn-=dt;P.atk=Math.max(0,P.atk-dt);P.joy-=dt;if(P.nx!==undefined){const d=Math.hypot(P.nx-P.x,P.ny-P.y),k=d>160?1:1-Math.exp(-dt*14);P.nx+=P.vx*dt*.8;P.x+=(P.nx-P.x)*k;P.y+=(P.ny-P.y)*k}P.wt+=Math.abs(P.climb?20:P.vx)*dt/7;if(P.ang)P.ang+=dt*13}
 /* ---- 技が人や親に当たる ---- */
 function hitMore(dmg,big){const P=p,R1=S.tri?44:34,n=(o,h=0)=>Math.abs(o.x-P.x)<R1&&Math.abs(o.y-P.y)<32;
- if(MOM&&!P.hits.has(MOM)&&MOM.st!='back'&&Math.abs(MOM.x-P.x)<R1+MOM.w*.4&&P.y-6>MOM.y-MOM.h-14&&P.y-24<MOM.y+8){P.hits.add(MOM);MOM.st='stun';MOM.t=0;P.stop=.06;sfx('ko');puff(MOM.x,MOM.y-MOM.h/2,'#ffd23f',14,120)}
- const go=(id,q)=>{if(!q||P.hits.has(q)||q.stn>0||q.dead||!n(q))return;P.hits.add(q);P.stop=.05;sfx('hit');puff(q.x,q.y-12,'#ffd23f',10,100);tell(id,{t:'hit',d:q.x>P.x?1:-1});if(!/^b/.test(id)||!Net.host)q.stn=.5};
- for(const q of Net.list())go(q.id,q.A);BOT.forEach((b,s)=>b&&!b.hide&&go('b'+s,b.P))}
-/* ---- ボット（ホストが動かす） ---- */
-function newBot(s,x){return{s,P:pose(s,x??(BX[s]+7)*T,VY),m:'home',t:4+Math.random()*10,hide:0,tx:null,cd:0}}
-function fillBots(n){for(let s=0;s<6;s++){if(B.filter(Boolean).length>=n)break;if(B[s])continue;B[s]=newBase(1);BOT[s]=newBot(s);const k=3+Math.random()*3|0,lv=Math.max(1,S.seen.length-1);for(let j=0;j<k;j++)B[s].it[j]={e:j%2,t:60+Math.random()*120,by:null,...roll(ORD[Math.random()*Math.min(13,lv)|0])}}}
-function botGo(b,x,y,sp,dt){const P=b.P,dx=x-P.x,gy=Math.abs(dx)>4?VY:y;P.t+=dt;if(Math.abs(P.y-gy)>2){P.on=0;P.vx=0;P.vy=gy<P.y?-100:100;P.y+=clamp(gy-P.y,-190*dt,190*dt);return 0}P.y=gy;P.on=1;P.vy=0;if(Math.abs(dx)>4){P.f=dx>0?1:-1;P.vx=P.f*sp;P.x+=P.vx*dt;P.wt+=sp*dt/7;return 0}P.vx=0;return 1}
-let stealT=70;
-function botTick(b,dt){const P=b.P,s=b.s,me=B[s],hx=HUT[13].x;P.atk=Math.max(0,P.atk-dt);P.joy-=dt;b.cd-=dt;if(s==BOT.findIndex(Boolean))stealT-=dt;
- if(P.stn>0){P.stn-=dt;P.t+=dt;P.x+=(b.kv||0)*dt;b.kv=(b.kv||0)*.93;P.on=0;P.y=Math.min(VY,P.y+40*dt);return}
- if(b.hide){if((b.t-=dt)<=0){b.hide=0;P.x=hx;P.y=VY;const lv=Math.max(1,Math.min(14,S.seen.length)),o=roll(ORD[Math.random()*lv|0]);P.C={k:'n',i:-1,e:1,z:o.z,m:o.m,w:o.w};b.m='back'}return}
- b.t-=dt;b.nk=(b.nk||0)-dt;
- if(P.y>VY-10)for(let i=0;i<6;i++)if(i!==s&&B[i]&&inB(i,P.x)){const x=B[i].trp.find(x=>Math.abs(x-P.x)<7);if(x!==undefined){P.stn=3;b.kv=0;dropC(P,'b'+s);if(P.C)P.C=null;b.m='home';b.t=5;puff(x,VY-6,'#d5dae2',12,90);say('わなだ！',P.x,P.y-32,'#ff8a7a');ask(i,{t:'trap',x,w:'b'+s});return}}
- // 卵を運んでる人が近くを通ると、たまになぐりに来る
- if((b.m=='home'||b.m=='hunt')&&b.nk<=0)for(const id of[Net.me,...Net.list().map(q=>q.id)]){const a=act(id);if(a&&a.C&&a.C.k=='n'&&!a.dead&&inV(a.y)&&Math.abs(a.x-P.x)<90&&Math.abs(a.y-P.y)<40&&!inB(id===Net.me?Net.slot:Net.peers[id].slot,a.x)){b.nk=40;if(Math.random()<.35){b.m='chase';b.any=1;b.tg=id;b.t=6;say('よこせ！',P.x,P.y-32,'#ff8a7a')}break}}
- if(b.m=='loot'){const n=NS[b.lo];if(!n||n.st!=2||b.t<0){b.m='home';b.t=4}else if(botGo(b,n.x,Math.min(VY,n.y),90,dt)){req({t:'take',i:b.lo,w:'b'+s});P.C={k:'n',i:b.lo,e:1,z:n.z,m:n.m,w:n.w};b.m='back'}}
- else if(b.m=='home'){if(b.tx==null||botGo(b,b.tx,b.ty,42,dt)&&Math.random()<dt*.6){const j=Math.random()*12|0;b.tx=SX(s,j);b.ty=SY(j)}
-  if(b.t<=0){b.tx=null;b.m='hunt';if(stealT<=0){const T0=[];B.forEach((q,i)=>{if(!q||i===s)return;const l=q.it.map((o,j)=>[o,j]).filter(([o])=>o&&!o.by&&o.e&&o.t>14);if(!l.length||!q.bot&&S.eg<4)return;l.sort((a,c)=>inc(a[0])-inc(c[0]));const c=l[Math.random()*Math.ceil(l.length*.7)|0];T0.push([i,c[1]])});if(T0.length){stealT=55+Math.random()*50;b.tg=T0[Math.random()*T0.length|0];b.m='steal';b.t=25}}}}
- else if(b.m=='hunt'){if(botGo(b,hx,VY,78,dt)){b.hide=1;b.t=14+Math.random()*24}}
- else if(b.m=='steal'){const[i,j]=b.tg,q=B[i],o=q&&q.it[j];if(!o||o.by||!o.e||b.t<0){b.m='home';b.t=5}else if(botGo(b,SX(i,j),SY(j),80,dt)){b.m='wait';b.t=1.5;ask(i,{t:'steal',j,w:'b'+s})}else if(i===Net.slot&&!b.w){b.w=1;if(inV(p.y))say('そろり…',P.x,P.y-34)}}
- else if(b.m=='wait'){if(b.t<0){b.m='home';b.t=4}}
- else if(b.m=='back'){b.w=0;const j=Math.max(0,freeJ(me));if(!P.C){b.m='home';b.t=5}else if(botGo(b,SX(s,j),VY,P.C.k=='b'?92:82,dt)||P.C.k=='b'&&inB(s,P.x)){const C=P.C;if(C.k=='b'){if(!C.q){C.q=1;b.t=4;ask(C.s,{t:'got',j:C.j,w:'b'+s})}else if(b.t<0)P.C=null}else{P.C=null;put(s,C);if(C.i>=0)req({t:'home',i:C.i,w:'b'+s})}P.joy=1;if(!P.C){b.m='home';b.t=8+Math.random()*14;if(!me.trp.length&&me.cd<=0&&Math.random()<.4){me.trp=[(BX[s]+4+Math.random()*7)*T];sync(s)}}}}
- else if(b.m=='chase'){const a=act(b.tg);if(!a||b.t<0||!inV(a.y)||!a.C||!b.any&&(a.C.k!='b'||a.C.s!==s)){const i=b.any?NS.findIndex(n=>n.st==2&&Math.hypot(n.x-P.x,n.y-P.y)<110):-1;b.any=0;if(i>=0){b.m='loot';b.lo=i;b.t=6}else{b.m='home';b.t=6}}else{botGo(b,a.x,Math.min(VY,a.y),119,dt);if(b.cd<=0&&Math.abs(a.x-P.x)<24&&Math.abs(a.y-P.y)<26){b.cd=1.1;P.atk=P.atl=.25;P.ac=0;P.f=a.x>P.x?1:-1;tell(b.tg,{t:'hit',d:P.f})}}}}
-function botHit(b,d){if(b.P.stn>0||b.hide)return;b.P.stn=1.3;b.kv=(d>0?1:-1)*150;if(b.P.C&&b.P.C.i===-1)b.P.C=null;dropC(b.P,'b'+b.s);if(b.m=='back'||b.m=='steal'){b.m='home';b.t=6}say('いてっ',b.P.x,b.P.y-32)}
+ const go=(id,q)=>{if(!q||P.hits.has(q)||q.stn>0||q.dead||!n(q))return;P.hits.add(q);P.stop=.05;sfx('hit');puff(q.x,q.y-12,'#ffd23f',10,100);tell(id,{t:'hit',d:q.x>P.x?1:-1});q.stn=.5};
+ for(const q of Net.list())go(q.id,q.A)}
 /* ---- いまできること ---- */
 const near=(x,y,r,h=24)=>Math.abs(x-p.x)<r&&Math.abs(y-p.y)<h;
+const slotNear=()=>{if(!inV(p.y)||!inB(Net.slot,p.x))return-1;let g=-1;mineB().it.forEach((o,j)=>{const x=SX(Net.slot,j);if(o&&near(x,SY(j),20)&&(g<0||Math.abs(x-p.x)<Math.abs(SX(Net.slot,g)-p.x)))g=j});return g};
 function context(){const C=p.C;HN=HUT.find(h=>Math.abs(h.x-p.x)<46&&Math.abs(h.y-p.y)<40)||null;DR=DOOR.find(d=>Math.abs(d.x-p.x)<20&&Math.abs(d.y-p.y)<24)||null;const hi=HN?HUT.indexOf(HN):-1;
  if(!C){let gi=-1,gd=26;for(let i=0;i<NS.length;i++){const n=NS[i];if((n.st==0||n.st==2)&&Math.abs(n.y-p.y)<24&&Math.abs(n.x-p.x)<gd){gd=Math.abs(n.x-p.x);gi=i}}if(gi>=0){const i=gi,n=NS[i];return{l:`${nameOf({e:1,...n})}${n.st?'をひろう':'をとる'}（${kg(n)}kg）`,f:()=>req({t:'take',i,w:who()})}}
-  if(inV(p.y))for(let s=0;s<6;s++){const b=B[s];if(!b||!inB(s,p.x))continue;let g=-1;b.it.forEach((o,j)=>{if(o&&!o.by&&near(SX(s,j),SY(j),19)&&(g<0||Math.abs(SX(s,j)-p.x)<Math.abs(SX(s,g)-p.x)))g=j});if(g<0)break;const o=b.it[g];
-   if(s===Net.slot)return{l:`${nameOf(o)} ${o.e?'':'毎秒'+inc(o)}`,f:()=>look(g),c:1};if(o.e)return{l:`${nameOf(o)}を盗む`,f:()=>{if(p.wq>nowT)return;p.wq=nowT+.8;ask(s,{t:'steal',j:g,w:who()})}}}}
+  const j=slotNear();if(j>=0){const o=mineB().it[j];return{l:`${nameOf(o)} ${o.e?'':'毎秒'+num(inc(o))}`,f:()=>look(j),c:1}}}
+ else if(freeJ(mineB())<0){const j=slotNear();if(j>=0)return{l:`${nameOf(mineB().it[j])}と入れかえる`,f:()=>{const o=mineB().it[j];modal('入れかえる？',`${nameOf(o)}（毎秒${num(inc(o))}）を売って、${nameOf(C)}（かえると毎秒${num(inc(C))}）を置く。`,[['入れかえる',()=>{if(p.C===C&&mineB().it[j]===o)deliver(j)}],['やめる',()=>{},'sub']])}}}
  if(DR&&(hi<0||Math.abs(DR.x-p.x)<13)&&(!C||hi<0))return{l:`${BN[DR.n]}へ入る`,f:()=>enter(DR)};
- if(hi==13)return C?null:{l:'ジャングルへ出かける',f:openMap};if(hi>=0)return{l:'村へ帰る',f:()=>{warp(13);hud();if(C)toast('自分の巣まで運ぼう')}};
+ if(hi==13)return C?null:{l:'ジャングルへ出かける',f:openMap};if(hi>=0)return{l:'村へ帰る',f:()=>{warp(13);hud();if(C)toast('自分の基地まで運ぼう')}};
  return null}
-function look(j){const o=mineB().it[j];if(!o)return;const v=inc(o)*30*(o.e?.5:1)|0,ok=()=>mineB().it[j]===o&&!o.by,same=mineB().it.map((q,i)=>i).filter(i=>{const q=mineB().it[i];return q&&!q.e&&!q.by&&q.z==o.z}),bs=[['そのまま',()=>{}]];
+function look(j){const o=mineB().it[j];if(!o)return;const v=sellV(o),ok=()=>mineB().it[j]===o&&!o.by,same=mineB().it.map((q,i)=>i).filter(i=>{const q=mineB().it[i];return q&&!q.e&&!q.by&&q.z==o.z}),bs=[['そのまま',()=>{}]];
  if(o.e)bs.push([`星のかけらを使う（${S.star}こ）`,()=>{if(!ok()||!o.e||S.star<1)return;S.star--;const q=Math.random(),k=q<.06?128:q<.23?4:q<.55?2:1;o.m=addM(o.m,k);S.mu|=k;sync(Net.slot);sfx('win');toast(`「${MU.find(q=>q[0]==k)[1]}」の変異が付いた！`);save()},'',S.star<1]);
  else bs.push([`同じ動物3匹を合体（${Math.min(3,same.length)}/3）`,()=>{if(!ok()||same.length<3)return;const l=[j,...same.filter(i=>i!=j).sort((a,b)=>inc(mineB().it[a])-inc(mineB().it[b])).slice(0,2)],q=l.map(i=>mineB().it[i]);if(q.some(x=>!x||x.by))return;const c=Math.max(...q.map(x=>x.m&7)),w=Math.min(4,Math.max(...q.map(x=>x.w))+(Math.random()<.75?1:0));l.forEach(i=>mineB().it[i]=null);mineB().it[j]={e:0,z:o.z,t:0,by:null,bt:0,w,m:q.reduce((a,x)=>a|x.m&~7,0)|(c>=4?4:c>=2?2:c)};sync(Net.slot);sfx('win');puff(SX(Net.slot,j),SY(j)-10,'#ffd23f',26,140);toast(`${nameOf(mineB().it[j])}になった！`);hud();save()},'',same.length<3]);
  bs.push([`売る（${num(v)}コイン）`,()=>{if(!ok())return;mineB().it[j]=null;S.coin+=v;sync(Net.slot);hud();save();sfx('gem')},'sub']);
  modal(nameOf(o),`<b style="color:#a04a1a">${TN[tier(o.z)]}</b>　${kg(o)}kg　${o.e?`あと${Math.ceil(o.t)}秒でかえる`:`毎秒${num(inc(o))}コイン`}`,bs,o.m?`<p>変異：${mus(o.m).map(q=>`${q[1]} ×${q[2]}`).join('、')}</p>`:'')}
-function lock(){const b=mineB();if(b.cd>0||b.trp.length>=S.traps||!inB(Net.slot,p.x)||p.y<VY-12)return;b.trp.push(Math.round(p.x));sync(Net.slot);sfx('grab');toast('わなをしかけた。踏んだどろぼうは3秒動けない')}
-const slotP=()=>Math.round(150*1.75**(S.slots-6)/10)*10;
-function nestMenu(){const b=mineB(),c=b.it.filter(Boolean).length;modal('自分の巣',`${ic('coin')} ${num(S.coin)}　毎秒${num(rate(b))}コイン　${c} / ${S.slots}`,[['道具を買う',shop],[S.slots>=18?'巣は最大の広さ':`巣を1つ広げる（${num(slotP())}）`,()=>{S.coin-=slotP();S.slots++;b.n=S.slots;sync(Net.slot);hud();save();sfx('win');nestMenu()},'',S.slots>=18||S.coin<slotP()],['とじる',()=>{},'sub'],[online?'部屋から出る':'タイトルへ',()=>quit(),'sub']],
- `<div class="film">${b.it.map((o,j)=>j>=S.slots?'':o?`<div class="pola"><img alt="" src="${url(o.e?'egg'+tier(o.z):o.z)}">${nameOf(o)}<br>${o.by?'盗まれてる！':o.e?'あと'+Math.ceil(o.t)+'秒':'毎秒'+inc(o)}</div>`:'<div class="pola no"><br>からっぽ<br><br></div>').join('')}</div>`)}
-const UPG=[['rabb','足の速さ','走るのが5%速くなる','run',15,l=>250*1.9**l],['gole','力もち','重い卵でも遅くなりにくい','pow',6,l=>400*2.6**l],['cobr','わな','しかけられる数 +1','traps',3,l=>500*4**(l-1)],['heart','体力 +1','','max',8,l=>500*(l-4)],['frog','葉っぱのパラソル','ジャンプ長押しでふわふわ','para',1,()=>800],['mhead','三段ジャンプ','空中でもう1回','jump',1,()=>1500],['club','巨大バナナ','遠くまで届く','tri',1,()=>2500]];
-function shop(){modal('道具',`${ic('coin')} ${num(S.coin)}`,[...UPG.map(([i,n,d,k,mx,f])=>{const l=S[k]|0,own=l>=mx,c=Math.round(f(l)/10)*10;return[`${ic(i)} ${n}${mx>1?` ${l}`:''}<br><small>${own?'最大':(d?d+'・':'')+num(c)}</small>`,()=>{if(S.coin<c)return;S.coin-=c;S[k]=l+1;if(k=='max')S.hp=S.max;save();hud();sfx('win');shop()},'sub',own||S.coin<c]}),['もどる',nestMenu]])}
+function lock(){if(TRP.length>=3||trT>0||BI==13||!p.on||p.dead)return;TRP.push({x:Math.round(p.x),y:Math.round(p.y),t:90});trT=6;sfx('grab');toast('わなをしかけた。番人か、卵を運んでる人が踏むと3秒止まる')}
+const FLP={6:600,12:15000};
+let sel=-1;
+function nestMenu(s0){sel=typeof s0=='number'?s0:-1;const b=mineB(),c=b.it.filter(Boolean).length,f=FLP[S.slots];modal('自分の基地',sel<0?`${ic('coin')} ${num(S.coin)}　毎秒${num(gainS())}　${c} / ${S.slots}<br><small>動物をタップして選ぶと、場所を入れかえられる</small>`:`${b.it[sel]?nameOf(b.it[sel]):''}をどこに置く？<br><small>もう一度タップすると、くわしく見られる</small>`,[['道具を買う',shop],[f?`${S.slots/6+1}階を開く（${num(f)}）`:'3階まで開いた',()=>{if(S.coin<f)return;S.coin-=f;S.slots+=6;b.n=S.slots;sync(Net.slot);hud();save();sfx('win');nestMenu()},'',!f||S.coin<f],['とじる',()=>{},'sub'],['サーバーから出る',()=>quit(),'sub']],
+ [2,1,0].filter(f=>f*6<S.slots).map(f=>`<small>${f+1}階</small><div class="film">${b.it.slice(f*6,f*6+6).map((o,i)=>{const j=f*6+i;return`<button class="pola ${o?'':'no'} ${j==sel?'sel':''}" data-j="${j}">${o?`<img alt="" src="${url(o.e?'egg'+tier(o.z):o.z)}">${nameOf(o)}<br>${o.e?'あと'+Math.ceil(o.t)+'秒':'毎秒'+num(inc(o))}`:'<br>からっぽ<br><br>'}</button>`}).join('')}</div>`).join(''));
+ $('box').querySelectorAll('[data-j]').forEach(e=>e.onclick=()=>{const j=+e.dataset.j;if(sel<0){if(b.it[j])nestMenu(j)}else if(sel==j){$('modal').hidden=true;paused=false;look(j)}else{[b.it[sel],b.it[j]]=[b.it[j],b.it[sel]];sync(Net.slot);save();sfx('gem');nestMenu()}})}
+const UPG=[['rabb','足の速さ','走るのが5%速くなる','run',15,l=>250*1.9**l],['gole','力もち','重い卵でも遅くなりにくい','pow',6,l=>400*2.6**l],['heart','体力 +1','','max',8,l=>500*(l-4)],['frog','葉っぱのパラソル','ジャンプ長押しでふわふわ','para',1,()=>800],['mhead','三段ジャンプ','空中でもう1回','jump',1,()=>1500],['club','巨大バナナ','遠くまで届く','tri',1,()=>2500]];
+function shop(){modal('道具',`${ic('coin')} ${num(S.coin)}`,[...UPG.map(([i,n,d,k,mx,f])=>{const l=S[k]|0,own=l>=mx,c=Math.round(f(l)/10)*10;return[`${ic(i)} ${n}${mx>1?` ${l}`:''}<br><small>${own?'最大':(d?d+'・':'')+num(c)}</small>`,()=>{if(S.coin<c)return;S.coin-=c;S[k]=l+1;if(k=='max')S.hp=S.max;save();hud();sfx('win');shop()},'sub',own||S.coin<c]}),['もどる',()=>nestMenu()]])}
 /* ---- 描く ---- */
 const tag=(n,x,y,c='#fff',z=7,o)=>SG.push([n,x,y,c,z,o]);
 function village(t,vis){for(let s=0;s<6;s++){const X=BX[s]*T,W0=15*T,b=B[s];if(!vis(X+W0/2,VY-60,W0/2+20,140))continue;const c=b?CAP[s]:'#6d7a70',R0=(k,x,y,w,h)=>{cx.fillStyle=k;cx.fillRect(X+x|0,VY-y|0,w,h)};
@@ -750,26 +741,29 @@ function village(t,vis){for(let s=0;s<6;s++){const X=BX[s]*T,W0=15*T,b=B[s];if(!
   for(let f=1;f<4;f++){R0('#4a3020',4,64*f,W0-8,7);R0('#9a6a3c',4,64*f,W0-8,4);R0('#c08a50',4,64*f,W0-8,1)}
   for(const x of[4,W0-12]){R0('#4a3020',x,196,8,196);R0('#7a5230',x+1,196,3,196)}
   for(let i=0;i<16;i++){R0(i%4==3?shade(c,-.25):c,-8+i*2,200+i,W0+16-i*4,1)}for(let i=0;i<19;i++){cx.fillStyle=shade(c,-.18);cx.fillRect(X-6+i*13,VY-200,8,3+i%3)}
+  for(let y=4;y<196;y+=6){R0('#c08a50',W0-15,y,14,2)}R0('#8a5f34',W0-16,196,2,196);R0('#8a5f34',W0-3,196,2,196);
   if(!b){tag('あき地',X+W0/2,VY-52,'#d6ded4',8);continue}
   for(let j=0;j<18;j++){const x=SX(s,j),y=SY(j),o=b.it[j];if(j>=b.n){cx.globalAlpha=.35;cx.fillStyle='#2a1c14';cx.fillRect(x-13,y-3,26,3);cx.globalAlpha=1;continue}cx.fillStyle='#d9b25a';cx.fillRect(x-14,y-3,28,3);cx.fillStyle='#a87d34';for(let i=0;i<7;i++)cx.fillRect(x-14+i*4,y-4+i%2,2,3);
    if(!o)continue;cx.globalAlpha=o.by?.25:1;aura(o,x,y-11,o.e?11:15);if(o.e){const h=o.t<4?Math.round(Math.sin(t*40)*1.5):0;drawIt(o,x+h,y-3,1);if(!o.by){cx.fillStyle='#0008';cx.fillRect(x-11,y-21,22,4);cx.fillStyle='#ffd23f';cx.fillRect(x-10,y-20,20*clamp(1-o.t/hatchT(o),0,1),2)}}
    else{const fl=Z[o.z][1]=='fly'||Z[o.z][1]=='swim',y2=y-3-(fl?8+Math.sin(t*3+j)*3:Math.abs(Math.sin(t*2.4+j*2))*2);drawIt(o,x,y2,Math.sin(t*.5+j*3)>0?1:-1)}cx.globalAlpha=1}
-  const nm=s===Net.slot?'きみの巣':b.bot?BOTN[s]:actName(b.id||''),r=rate(b);tag(`${nm}　毎秒${num(r)}`,X+W0/2,VY-52,s===Net.slot?'#ffd23f':'#fff',9);
-  for(const x of b.trp){cx.fillStyle='#8a94a4';cx.fillRect(x-8|0,VY-3,16,3);cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(x-8+i*3.5|0,VY-7+(i==2?2:0),2,5)}}
+  const nm=s===Net.slot?'きみの基地':actName(b.id||''),r=s===Net.slot?gainS():rate(b);if(s===Net.slot&&FLP[b.n])tag(`${b.n/6+1}階は${num(FLP[b.n])}コインで開く`,X+W0/2,VY-41,'#ffe9a0',7);tag(`${nm}　毎秒${num(r)}`,X+W0/2,VY-52,s===Net.slot?'#ffd23f':'#fff',9);
+}
  const h=HUT[13],x=h.x|0,y=h.y;for(let i=0;i<46;i++){const w=30+Math.max(0,i-30)*.6;cx.fillStyle=i%5?'#6e4a30':'#5a3b26';cx.fillRect(x-w|0,y-46+i,w*2|0,1)}cx.fillStyle='#0d1f18';for(let i=0;i<36;i++){const w=i<16?Math.sqrt(1-((16-i)/16)**2)*17:17;cx.fillRect(x-w|0,y-36+i,w*2|0,1)}for(let i=0;i<8;i++){const q=(t*.4+i/8)%1;cx.globalAlpha=1-q;cx.fillStyle='#b6ff5a';cx.fillRect(x+Math.sin(i*2.4+t)*12|0,y-5-q*24|0,2,2)}cx.globalAlpha=1;for(let i=0;i<11;i++)disc(cx,x-40+i*8,y-52-(i%3)*6,13,i%2?'#3f9e34':'#5cb83e');tag('ジャングルの門',x,y-76,'#fff',8)}
 const sleepy=(z,sc,x,y,f,t,a)=>{const s=SP[z];cx.save();cx.translate(Math.round(x),Math.round(y));if(a)cx.globalAlpha=a;cx.scale((z=='croc'?-f:f)*sc,sc*(1+Math.sin(t*2)*.03));cx.drawImage(s,-(s.width>>1),-s.height);cx.restore()};
-function nests(t,vis){NG.forEach((N,gi)=>{if(!vis(N.x,N.y,120))return;const x=N.x|0,y=N.y,z=BS[N.b][1],sc=N.boss?BS_SC(z):momSc(z),w=SP[z].width*sc/2+30;
-  if(!NS.some((n,i)=>NST[i].g==gi&&n.st==1)){sleepy(z,sc,x+w,y,-1,t);for(let q=0;q<3;q++){const u=(t*.4+q/3)%1;tag('z',x+w+u*14,y-SP[z].height*sc-2-u*16,'#fff',5+u*4)}}
+function nests(t,vis){NG.forEach((N,gi)=>{if(!vis(N.x,N.y,120))return;const x=N.x|0,y=N.y,z=BS[N.b][1],sc=N.boss?BS_SC(z):momSc(z),hx=homeX(N),fc=hx>x?-1:1;
+  if(!(MOM&&MOM.g==gi)&&!Net.list().some(q=>q.A&&q.A.mom&&q.A.mom.g==gi)){sleepy(z,sc,hx,y,fc,t);for(let q=0;q<3;q++){const u=(t*.4+q/3)%1;tag('z',hx-fc*8-fc*u*14,y-SP[z].height*sc-2-u*16,'#fff',5+u*4)}}
   for(let q=0;q<17;q++){cx.fillStyle=q%2?'#8a5f2c':'#c9994a';cx.fillRect(x-30+q*3.4|0,y-6+(q%3)|0,5,3);cx.fillRect(x-28+q*3.2|0,y-3+(q%2)|0,5,3)}});
  let best=null;NS.forEach((n,i)=>{if(n.st!=0&&n.st!=2||!vis(n.x,n.y))return;const o={e:1,z:n.z,m:n.m,w:n.w},Y=n.st?n.y:n.y-3;aura(o,n.x,Y-6*WE[n.w],10*WE[n.w]);drawIt(o,n.x,Y,1);if(tier(n.z)>=4)tag(TN[tier(n.z)],n.x,Y-13*WE[n.w]-3,TC[tier(n.z)],6);if(!p.C&&Math.abs(n.y-p.y)<24&&Math.abs(n.x-p.x)<26&&(!best||Math.abs(n.x-p.x)<Math.abs(best.x-p.x)))best=n});
  if(best){cx.fillStyle='#fff';const h=13*WE[best.w]+7+Math.sin(t*7)*2;for(let i=0;i<4;i++)cx.fillRect(best.x-3+i|0,best.y-h+i|0,7-i*2,1)}
  for(const s of STAR){cx.globalAlpha=.35;disc(cx,s.x,s.y-5,9+Math.sin(t*6)*2|0,'#fff3a0');cx.globalAlpha=1;cx.fillStyle='#ffe36a';cx.fillRect(s.x-5|0,s.y-6|0,11,3);cx.fillRect(s.x-1|0,s.y-10|0,3,11);if(!s.g)for(let i=1;i<9;i++){cx.globalAlpha=1-i/9;cx.fillRect(s.x-1|0,s.y-10-i*7|0,2,5)}cx.globalAlpha=1}}
-function momDraw(m,t){const s=SP[m.z];if(!s)return;const wake=m.st=='wake',tel=m.st=='tele',hop=m.st=='chase'&&!(Z[m.z]&&Z[m.z][1]=='fly')?Math.abs(Math.sin(t*9))*7:0,sh=wake||tel?Math.sin(t*60)*2:0;cx.globalAlpha=m.st=='back'?.4:tel?.35:.18;disc(cx,m.x,m.y-s.height*m.sc/2,s.width*m.sc*.6|0,tel?'#ff3a3a':'#2a1040');cx.globalAlpha=1;sleepy(m.z,m.sc,m.x+sh,m.y-hop,m.f,t*(m.st=='stun'?6:1),m.st=='back'?.5:0);
- if(wake||tel)tag('！',m.x,m.y-s.height*m.sc-6,'#ff5a4a',14);if(m.st=='stun'||m.st=='tired')for(let i=0;i<4;i++){const q=t*5+i*1.57;cx.fillStyle='#ffd23f';cx.fillRect(m.x+Math.cos(q)*s.width*m.sc*.4|0,m.y-s.height*m.sc-6+Math.sin(q)*3|0,3,3)}}
+function momDraw(m,t){const s=SP[m.z];if(!s)return;const wake=m.st=='wake',tr=m.st=='trap',go=!wake&&!tr,k=m.wk||t*9,bob=go?Math.abs(Math.sin(k))*4:0,sh=wake?Math.sin(t*60)*2:0;cx.save();cx.translate(Math.round(m.x+sh),Math.round(m.y-bob));if(go)cx.rotate(Math.sin(k)*.07);sleepy(m.z,m.sc,0,0,m.f,tr?t*6:t);cx.restore();
+ if(wake)tag('！',m.x,m.y-s.height*m.sc-6,'#ff5a4a',14);if(m.st=='back')tag('…',m.x,m.y-s.height*m.sc-4,'#fff',9);if(tr){cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(m.x-8+i*4|0,m.y-7,2,7);for(let i=0;i<4;i++){const q=t*5+i*1.57;cx.fillStyle='#ffd23f';cx.fillRect(m.x+Math.cos(q)*s.width*m.sc*.4|0,m.y-s.height*m.sc-6+Math.sin(q)*3|0,3,3)}}}
+function trapDraw(x,y,c){cx.fillStyle='#8a94a4';cx.fillRect(x-8|0,y-3|0,16,3);cx.fillStyle=c;cx.fillRect(x-2|0,y-3|0,4,2);cx.fillStyle='#d5dae2';for(let i=0;i<5;i++)cx.fillRect(x-8+i*3.5|0,y-7+(i==2?2:0)|0,2,5)}
 function actors(t,vis){const one=(P,n,c)=>{if(!P||!vis(P.x,P.y,50))return;monkey(P.x,P.y,P);if(P.C&&Z[P.C.z]&&(P.vine||P.gr))0;tag(n,P.x,P.y-(P.C?48:27),c,7);if(P.stn>0)for(let i=0;i<3;i++){const q=t*6+i*2.1;cx.fillStyle='#ffd23f';cx.fillRect(P.x+Math.cos(q)*9|0,P.y-26+Math.sin(q)*2|0,2,2)}};
- BOT.forEach((b,s)=>b&&!b.hide&&one(b.P,BOTN[s],CAP[s]));for(const q of Net.list()){one(q.A,actName(q.id),CAP[q.slot]);if(q.A&&q.A.mom&&vis(q.A.mom.x,q.A.mom.y,80))momDraw(q.A.mom,t)}if(MOM)momDraw(MOM,t)}
+ for(const q of TRP)if(vis(q.x,q.y))trapDraw(q.x,q.y,CAP[Net.slot]);for(const o of Net.list())for(const q of o.tp||[])if(vis(q[0],q[1]))trapDraw(q[0],q[1],CAP[o.slot]);
+ for(const q of Net.list()){one(q.A,actName(q.id),CAP[q.slot]);if(q.A&&q.A.mom&&vis(q.A.mom.x,q.A.mom.y,80))momDraw(q.A.mom,t)}if(MOM)momDraw(MOM,t)}
 /* 画面の外にある大事なものへの矢印 */
-function arrows(){const l=[],C=p.C,v=inV(p.y)&&BI==13;if(v){if(C)l.push([(BX[Net.slot]+7.5)*T,VY-20,'egg'+tier(C.z)]);const o=mineB()&&mineB().it.find(o=>o&&o.by),a=o&&act(o.by);if(a)l.push([a.x,a.y-10,o.z]);if(!C&&!a)l.push([HUT[13].x,VY-20,'coin'])}
+function arrows(){const l=[],C=p.C,v=inV(p.y)&&BI==13;if(v){if(C)l.push([(BX[Net.slot]+7.5)*T,VY-20,'egg'+tier(C.z)]);if(!C)l.push([HUT[13].x,VY-20,'coin'])}
  else if(C){let h=null,m=1e9;HUT.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(i!=13&&d<m){m=d;h=q}});l.push([h.x,h.y-10,'chest'])}
  else{let g=null,m=1e9;NST.forEach((q,i)=>{if(!NS[i]||NS[i].st!=0||q.b!=BI)return;const d=Math.hypot(q.x-p.x,q.y-p.y)-tier(NS[i].z)*(tier(NS[i].z)>5?500:0);if(d<m){m=d;g=i}});if(g!=null)l.push([NST[g].x,NST[g].y-10,'egg'+tier(NS[g].z)])}return l}
 
@@ -871,7 +865,7 @@ function titleDraw(dt){tt+=dt;const c=tt*(calm?0:16);cx.setTransform(1,0,0,1,0,0
 /* ===== 記録とアカウント ===== */
 const raw=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},setR=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let pre='';const KEY=()=>'egg-'+pre+'save';
-const cleanS=d=>{const f=fresh(),n=(v,a,b,q)=>Number.isFinite(+v)?clamp(+v,a,b):q;if(!d||typeof d!='object')return f;return{...f,coin:n(d.coin,0,1e13,f.coin),max:n(d.max,5,8,5)|0,hp:n(d.max,5,8,5)|0,slots:n(d.slots,6,18,6)|0,items:Array.from({length:18},(_,j)=>{const o=okI((d.items||[])[j]);if(o){o.by=null;if((d.v|0)<2)o.m=[0,2,4][o.m]||0}return o}),zoo:Object.fromEntries(Object.entries(d.zoo||{}).filter(([z])=>Z[z]).map(([z,v])=>[z,1])),seen:[...new Set([0,13,...(Array.isArray(d.seen)?d.seen.filter(i=>Number.isInteger(i)&&i>=0&&i<16):[])])],box:Array.isArray(d.box)?d.box.filter(Number.isInteger).slice(0,200):[],fog:Array.isArray(d.fog)?d.fog.filter(Number.isInteger):[],run:n(d.run,0,15,0)|0,pow:n(d.pow,0,6,0)|0,traps:n(d.traps,1,3,1)|0,star:n(d.star,0,999,0)|0,mu:n(d.mu,0,255,0)|0,jump:d.jump?1:0,para:d.para?1:0,tri:d.tri?1:0,eg:n(d.eg,0,1e9,0),st:n(d.st,0,1e9,0),tp:n(d.tp,0,1e9,0),tut:(d.v|0)<2?0:d.tut?1:0,last:n(d.last,0,1e15,0)}};
+const cleanS=d=>{const f=fresh(),n=(v,a,b,q)=>Number.isFinite(+v)?clamp(+v,a,b):q;if(!d||typeof d!='object')return f;return{...f,coin:n(d.coin,0,1e13,f.coin),max:n(d.max,5,8,5)|0,hp:n(d.max,5,8,5)|0,slots:Math.ceil(n(d.slots,6,18,6)/6)*6,items:Array.from({length:18},(_,j)=>{const o=okI((d.items||[])[j]);if(o){o.by=null;if((d.v|0)<2)o.m=[0,2,4][o.m]||0}return o}),zoo:Object.fromEntries(Object.entries(d.zoo||{}).filter(([z])=>Z[z]).map(([z,v])=>[z,(d.v|0)<3?256:256|n(v,0,511,0)])),seen:[...new Set([0,13,...(Array.isArray(d.seen)?d.seen.filter(i=>Number.isInteger(i)&&i>=0&&i<16):[])])],box:Array.isArray(d.box)?d.box.filter(Number.isInteger).slice(0,200):[],fog:Array.isArray(d.fog)?d.fog.filter(Number.isInteger):[],run:n(d.run,0,15,0)|0,pow:n(d.pow,0,6,0)|0,star:n(d.star,0,999,0)|0,mu:n(d.mu,0,255,0)|0,jump:d.jump?1:0,para:d.para?1:0,tri:d.tri?1:0,eg:n(d.eg,0,1e9,0),st:n(d.st,0,1e9,0),tp:n(d.tp,0,1e9,0),tut:(d.v|0)<3?0:d.tut?1:0,last:n(d.last,0,1e15,0)}};
 const dump=()=>{const b=mineB();return{...S,items:(b?b.it:S.items).map(packI),coin:Math.floor(S.coin),last:Date.now()}};
 function save(){setR(KEY(),dump());Acc.touch()}
 const Acc={s:null,rev:0,dirty:false,busy:false,t:0,get name(){return this.s?this.s.n:''},
@@ -892,35 +886,47 @@ async function accDo(k){const n=$('aU').value.trim(),q=$('aP').value;if(k!='mk'&
 /* ===== 画面 ===== */
 const show=m=>{mode=m;for(const k of['title','play','map'])$(k).hidden=k!=m;I.x=I.y=I.j=0;pid=null;knob()};
 let tto;function toast(s){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tto);tto=setTimeout(()=>e.classList.remove('on'),2300)}
-function hud(){const b=mineB();$('hHp').innerHTML=Array.from({length:S.max},(_,i)=>ic(i<S.hp?'heart':'heart0')).join(' ');$('hCoin').innerHTML=ic('coin')+' '+num(S.coin)+(b?` <small>毎秒${num(rate(b))}</small>`:'')+(S.star?` ★${S.star}`:'');$('hRoom').textContent=online?`部屋 ${Net.code}　${Net.list().length+1}人`:''}
+function hud(){const b=mineB();$('hHp').innerHTML=Array.from({length:S.max},(_,i)=>ic(i<S.hp?'heart':'heart0')).join(' ');$('hCoin').innerHTML=ic('coin')+' '+num(S.coin)+(b?` <small>毎秒${num(gainS())}</small>`:'')+(S.star?` ★${S.star}`:'');$('hRoom').textContent=online?`${Net.list().length+1}人`:''}
 function modal(h,txt,bs,extra=''){const b=$('box');$('toast').classList.remove('on');b.innerHTML=`<h2>${h}</h2><p>${txt}</p>${extra}<div class="bs">${bs.map((x,i)=>`<button class="btn ${x[2]||''}" ${x[3]?'disabled':''} data-i="${i}">${x[0]}</button>`).join('')}</div>`;b.scrollTop=0;$('modal').hidden=false;paused=true;I.x=I.y=I.j=0;b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{$('modal').hidden=true;paused=false;bs[e.dataset.i][1]()})}
 function go2(){BI=bio(p.x/T|0,(p.y/T|0)-1);BF=1;BT=[];FB=[];TRL=[];PP=[];hz=1.5;p.dead=0;$('play').classList.remove('dead');p.vine=null;p.gr=null;p.fl=0;p.ax=null;p.atk=0;p.stop=0;p.stn=0;MOM=null;cam.x=clamp(p.x-W/2,0,WW*T-W);cam.y=clamp(p.y-H*.56,0,WH*T-H)}
 const RST=()=>({vx:0,vy:0,vine:null,climb:0,wall:0,spin:0,ang:0,cb:0,on:1,inv:1});
 function enter(d){const o=DOOR[d.to];Object.assign(p,{x:o.x,y:o.y,...RST()});go2();sfx('win');hud();toast((HARD.includes(BI)?'難関エリア　':'')+BN[BI])}
 function warp(i){const h=HUT[i];Object.assign(p,{x:h.x+(i==13?0:i==14||i==15?0:-34),y:h.y,...RST()});go2()}
-function zoo(){modal('動物図鑑',`${Object.keys(S.zoo).length} / ${ZK.length} 種。卵をかえすとのる。`,[['変異の集め方',muts],['とじる',()=>{},'sub']],`<div class="film">${ZK.slice().sort((a,b)=>tier(a)-tier(b)).map(z=>{const o=S.zoo[z];return`<div class="pola ${o?'':'no'}"><img alt="" src="${url(z)}"><small>${TN[tier(z)]}</small><br>${o?Z[z][0]:BN[Z[z][2][0]]}</div>`}).join('')}</div>`)}
-function muts(){modal('変異の集め方','変異が付くと収入が増える。銀・金・虹は1つだけ、ほかは重ねられる。',[['動物図鑑',zoo],['とじる',()=>{},'sub']],`<div style="display:grid;gap:4px;margin-bottom:8px;font-size:13.5px">${MU.map(q=>`<div><b>${S.mu&q[0]?'✓ ':''}${q[1]} ×${q[2]}</b>　${q[4]}</div>`).join('')}<div><b>星のかけら</b>　夜になると近くに3つ落ちてくる。巣の卵に使うと 銀45% 金32% 虹17% 宇宙6%</div><div><b>合体</b>　かえった同じ動物3匹を1匹にすると、大きくなって変異も引きつぐ</div></div>`)}
-const rareIn=b=>{let t=0;NS.forEach((n,i)=>{if(n.st==0&&NST[i].b==b)t=Math.max(t,tier(n.z))});return t>=6?`<b style="color:${TC[t]}">${TN[t]}！</b><br>`:''};
+let zb=-1;
+function zoo(a){zb=typeof a=='number'?a:-1;const l=(zb<0?ZK:POOL[zb]).slice().sort((a,b)=>tier(a)-tier(b)||Z[a][3]-Z[b][3]);modal('インデックス',`${idxN()} / ${ZK.length} 種　収入 +${idxN()}%　足 +${areaN()*3}%<br><small>1種見つけるごとに収入+1%。エリアを全部そろえると足+3%。下の点は見つけた変異。</small>`,[['変異の集め方',muts],['とじる',()=>{},'sub']],`<div class="tabs"><button data-b="-1" aria-pressed="${zb<0}">全部</button>${ORD.map(b=>`<button data-b="${b}" aria-pressed="${zb==b}">${BN[b]} ${POOL[b].filter(z=>S.zoo[z]).length}/${POOL[b].length}</button>`).join('')}</div><div class="film">${l.map(z=>{const o=S.zoo[z],t=tier(z);return`<div class="pola ${o?'':'no'}"><img alt="" src="${url(z)}"><small class="t${t}">${TN[t]}</small><br>${o?Z[z][0]:'？？？'}<br><i class="dt">${MU.map(q=>`<u style="background:${o&q[0]?q[3]||'linear-gradient(90deg,#f55,#fd5,#5d8,#58f)':'#0002'}" title="${q[1]}"></u>`).join('')}</i></div>`}).join('')}</div>`);$('box').querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>zoo(+e.dataset.b))}
+function muts(){modal('変異の集め方','変異が付くと収入が増える。銀・金・虹は1つだけ、ほかは重ねられる。',[['インデックス',()=>zoo()],['とじる',()=>{},'sub']],`<div style="display:grid;gap:4px;margin-bottom:8px;font-size:13.5px">${MU.map(q=>`<div><b>${S.mu&q[0]?'✓ ':''}${q[1]} ×${q[2]}</b>　${q[4]}</div>`).join('')}<div><b>星のかけら</b>　夜になると近くに3つ落ちてくる。基地の卵に使うと 銀45% 金32% 虹17% 宇宙6%</div><div><b>合体</b>　かえった同じ動物3匹を1匹にすると、大きくなって変異も引きつぐ</div></div>`)}
+const rareIn=b=>{let t=0;NS.forEach((n,i)=>{if(n.st==0&&NST[i].b==b&&rare(i,n))t=Math.max(t,tier(n.z))});return t>=4?`<b style="color:${TC[t]}">${TN[t]}！</b><br>`:''};
 function openMap(){if(p.dead)return;show('map');$('toast').classList.remove('on');const c=$('mc').getContext('2d'),im=c.createImageData(WW,WH),fog=new Set(S.fog),h=s=>{const n=parseInt(s.slice(1),16);return[n>>16,n>>8&255,n&255]},pal=R.map(r=>[h(r.di),h(r.gr),h(r.sky[1])]);
  for(let y=0;y<WH;y++)for(let x=0;x<WW;x++){const i=(y*WW+x)*4,b=bio(x,y),v=at(x,y);let q=[9,28,22];if(fog.has(Math.floor(x/10)+Math.floor(y/6)*52)||S.seen.includes(b)){q=v==1?(at(x,y-1)!=1?pal[b][1]:pal[b][0]):v==2?[60,150,60]:v==3?[40,150,190]:v==4?[230,90,120]:v==5?[255,110,40]:tr(x,y)?[95,65,45]:pal[b][2].map(n=>n*(R[b].cave||b==9?.45:.72))}im.data.set([...q,255],i)}c.putImageData(im,0,0);
  const LP=[[186,102],[103,106],[258,90],[118,56],[100,139],[140,180],[35,102],[313,102],[368,88],[130,17],[330,58],[312,139],[330,179],[458,103],[458,152],[458,58]];
  $('marks').innerHTML=LP.map(([x,y],i)=>`<button data-i="${i}" class="${i==13?'vi':S.seen.includes(i)?'':'no'}" style="left:${x/WW*100}%;top:${y/WH*100}%"><i></i><span>${rareIn(i)}${BN[i]}${S.seen.includes(i)?'':'<br>'+num(AP[i])}</span></button>`).join('')+`<img id="me" alt="いまいる場所" src="${url('mhead'+(Net.slot||''))}" style="left:${p.x/T/WW*100}%;top:${p.y/T/WH*100}%">`;
  $('marks').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,go=()=>{warp(i);show('play');hud();toast(i==13?'村へもどった':`${BN[i]}へ飛んだ`)};if(p.C)return toast('卵を持ってる間は飛べない。キャンプまで運ぼう');if(S.seen.includes(i))return go();
   if(S.coin<AP[i])return toast(`${BN[i]}を開くには、あと${num(AP[i]-S.coin)}コイン`);modal(BN[i],`${num(AP[i])}コインで開く。いる動物：${POOL[i].filter(z=>tier(z)<7).map(z=>Z[z][0]).join('、')}、ディバイン`,[['開いて行く',()=>{S.coin-=AP[i];S.seen.push(i);save();go();sfx('win')}],['やめる',()=>{},'sub']])});
- $('mNet').textContent=online?`部屋の番号は ${Net.code}`:`${num(S.coin)}コイン`;$('mSnd').textContent=mute?'音を出す':'音を消す'}
+ $('mNet').textContent=online?`サーバーの番号は ${Net.code}（${Net.list().length+1}人）`:`${num(S.coin)}コイン`;$('mSnd').textContent=mute?'音を出す':'音を消す'}
 /* 村をはじめる */
-function begin(){const s=Net.slot;S.hp=S.max;STAR=[];if(Net.host)dayT=0;p.sl=s;p.C=null;p.dead=0;MOM=null;stealT=70;if(!Net.list().length||Net.host){B=Array(6).fill(null);BOT=Array(6).fill(null)}else B[s]=null,BOT[s]=null;NS=NST.map((_,i)=>fresh_(i));
- const b=B[s]=newBase(0);b.id=Net.me;b.it=S.items;b.n=S.slots;if(Net.host)fillBots(4);$('room').hidden=true;$('modal').hidden=true;$('warn').hidden=true;paused=false;Object.assign(p,{x:(BX[s]+7.5)*T,y:VY,...RST()});go2();show('play');
+function begin(){const s=Net.slot;S.hp=S.max;STAR=[];if(Net.host)dayT=0;p.sl=s;p.C=null;p.dead=0;MOM=null;TRP=[];$('feed').textContent='';if(!Net.list().length||Net.host)B=Array(6).fill(null);else B[s]=null;NS=NST.map((_,i)=>fresh_(i));
+ const b=B[s]=newBase(0);b.id=Net.me;b.it=S.items;b.n=S.slots;if(Net.host)setTimeout(()=>NS.forEach((n,i)=>spotted(i)),1500);$('room').hidden=true;$('modal').hidden=true;$('warn').hidden=true;paused=false;Object.assign(p,{x:(BX[s]+7.5)*T,y:VY,...RST()});go2();show('play');
  const g=Math.floor(Math.min(4*3600,(Date.now()-S.last)/1000)*rate(b)*.2);if(S.last&&g>20&&!begin.d){S.coin+=g;toast(`るすの間に${num(g)}コインたまってた`)}begin.d=1;hud();save();
- if(!S.tut){S.tut=1;modal('卵を盗んで、巣を大きくしよう','左の画面で動く。かべや木は、そのまま倒すだけでのぼれる。つるは近くで跳ぶとつかまる。',[['はじめる',()=>toast('矢印の先の門から、ジャングルへ出かけよう')]],'<p>① ジャングルの巣で卵を1つ選んでとる。番人が起きて追ってくる。<br>② キャンプ（テント）まで逃げると村へ帰れる。大きい卵ほど重くて遅いけど、かせぐ。<br>③ 自分の巣に置くとかえって、コインをかせぐ。<br>④ 運んでる相手をバナナでなぐると落とす。となりの巣の、かえる前の卵も盗める。<br>⑤ 5分に1回、夜がくる。レアな卵と星のかけらのチャンス。</p>')}}
-function quit(){save();Net.leave();B=[];BOT=[];MOM=null;p.C=null;S=cleanS(raw(KEY()));show('title');label()}
+ if(!S.tut){S.tut=1;modal('卵を盗んで、基地を大きくしよう','左の画面で動く。かべや木は、そのまま倒すだけでのぼれる。つるは近くで跳ぶとつかまる。',[['はじめる',()=>toast('矢印の先の門から、ジャングルへ出かけよう')]],'<p>① ジャングルの巣で卵を1つ選んでとる。番人が起きて、歩いて追ってくる。<br>② キャンプ（テント）まで逃げると村へ帰れる。大きい卵ほど重くて遅いけど、かせぐ。<br>③ 自分の基地に置くとかえって、コインをかせぐ。基地の中は安全。<br>④ 運んでる人をバナナでなぐると落とす。落ちた卵は早い者勝ち。わなも使える。<br>⑤ 5分に1回、夜がくる。レアな卵と星のかけらのチャンス。</p>')}}
+function quit(){save();Net.leave();B=[];TRP=[];$('feed').textContent='';MOM=null;p.C=null;S=cleanS(raw(KEY()));show('title');label()}
 function start(){audio();full();Net.leave();begin()}
-$('go').onclick=start;$('goN').onclick=()=>{audio();Net.open()};$('nestB').onclick=()=>{if(!p.dead)nestMenu()};$('mapB').onclick=openMap;$('mBack').onclick=()=>show('play');$('mZoo').onclick=zoo;$('mSnd').onclick=()=>{mute=!mute;audio();$('mSnd').textContent=mute?'音を出す':'音を消す'};
+$('go').onclick=start;$('go').hidden=NETOK;$('goR').hidden=$('goN').hidden=!NETOK;$('goR').onclick=()=>{audio();full();Net.random()};$('goN').onclick=()=>{audio();frShow()};$('nestB').onclick=()=>{if(!p.dead)nestMenu()};$('zooB').onclick=()=>{if(!p.dead)zoo()};$('mapB').onclick=openMap;$('mBack').onclick=()=>show('play');$('mZoo').onclick=()=>zoo();$('mSnd').onclick=()=>{mute=!mute;audio();$('mSnd').textContent=mute?'音を出す':'音を消す'};
 $('ctxB').onclick=()=>{if(p.dead||p.stn>0)return;CTX=context();CTX&&CTX.f()};$('lockB').onclick=lock;
 $('accB').hidden=!NETOK;$('accB').onclick=()=>Acc.show();$('aX').onclick=()=>{document.activeElement?.blur();$('acc').hidden=true;label()};$('aF').onsubmit=e=>{e.preventDefault();accDo('in')};$('aNew').onclick=()=>accDo('new');$('aMk').onclick=()=>accDo('mk');
 $('aOut').onclick=async()=>{await Acc.push();Acc.out('');Acc.show('ログアウトした。')};
 addEventListener('visibilitychange',()=>{if(document.hidden&&mode!='title'){save();Acc.push()}});
 function full(){if(!matchMedia('(pointer:coarse)').matches)return;try{const q=document.documentElement.requestFullscreen?.();q?.then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch(e){}}
+
+/* ===== フレンド ===== */
+let frL=[];
+async function frLoad(){if(!Acc.s)return;try{const j=await rpc('fr_list',{t:Acc.s.t});if(j.e)throw Error(j.e);frL=(j.l||[]).filter(f=>okName(f.n));frDraw()}catch(e){console.warn(e);$('fM').textContent='フレンド一覧を読みこめなかった。'}}
+function frDraw(){const L=$('fL');L.textContent='';const row=(t,bs)=>{const d=document.createElement('div');d.className='fr';const s=document.createElement('span');s.textContent=t;d.append(s);for(const[l,f,c]of bs){const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=l;b.onclick=f;d.append(b)}L.append(d)},act_=async(fn,n,m)=>{try{await rpc(fn,{t:Acc.s.t,n});$('fM').textContent=m}catch(e){$('fM').textContent='うまくいかなかった。もう一回ためしてね。'}frLoad()};
+ for(const f of frL)if(f.s=='in')row(`${f.n}から申しこみ`,[['承認',()=>act_('fr_add',f.n,`${f.n}とフレンドになった！`)],['ことわる',()=>act_('fr_del',f.n,'ことわった。'),'sub']]);else if(f.s=='out')row(`${f.n}（承認待ち）`,[['取り消す',()=>act_('fr_del',f.n,'取り消した。'),'sub']]);else row(f.n+(f.r?'　プレイ中':'　オフライン'),[...(/^\d{4,5}$/.test(f.r||'')?[['入る',()=>{$('fr').hidden=true;full();Net.join(f.r)}]]:[]),['消す',()=>{if(confirm(`${f.n}をフレンドから消す？`))act_('fr_del',f.n,'消した。')},'sub']]);
+ if(!frL.length)L.textContent='まだフレンドがいない。相手のアカウント名を入れて申しこもう。'}
+function frShow(){$('fr').hidden=false;const on=!!Acc.s;$('fA').hidden=!on;$('fN').hidden=on;$('fM').textContent='';if(on){$('fL').textContent='読みこみ中…';frLoad()}}
+$('fX').onclick=()=>{document.activeElement?.blur();$('fr').hidden=true};$('fLog').onclick=()=>{$('fr').hidden=true;Acc.show()};$('fMk').onclick=()=>{$('fr').hidden=true;full();Net.make()};
+$('fF').onsubmit=async e=>{e.preventDefault();const n=$('fU').value.trim();if(!n||!Acc.s)return;try{const j=await rpc('fr_add',{t:Acc.s.t,n});$('fM').textContent=j.s=='ok'?`${n}とフレンドになった！`:j.s=='sent'?`${n}に申しこんだ。相手が承認するとフレンドになる。`:({none:'その名前のアカウントは見つからない。',self:'自分は追加できないよ。',busy:'申しこみすぎ。少し待ってね。',full:'フレンドがいっぱい。'})[j.e]||'うまくいかなかった。';if(j.s)$('fU').value=''}catch(x){$('fM').textContent='サーバーにつながらなかった。'}frLoad()};
+$('fC').onsubmit=e=>{e.preventDefault();const c=$('fK').value.trim();if(!/^\d{4,5}$/.test(c)){$('fM').textContent='番号は4けたか5けた。';return}document.activeElement?.blur();$('fr').hidden=true;full();Net.join(c)};
 
 /* ===== スティック：左半分のどこを触ってもそこが中心になる ===== */
 let pid=null,bx=0,by=0;const pad=$('pad');
@@ -946,8 +952,8 @@ addEventListener('resize',fit);fit();
 let pv=0,acc=0;
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-pv)/1000||0);pv=n;if(mode=='title')return titleDraw(dt);acc+=dt;while(acc>=1/60){upd(1/60);acc-=1/60}Net.tick(dt);if(mode=='play')world()}
 window.monkeyP=()=>p;
-S=cleanS(raw(KEY()));Acc.start().then(label);label();Net.init();requestAnimationFrame(loop);
-if(location.hostname==='localhost')window.G={p,I,get S(){return S},get B(){return B},get BOT(){return BOT},get NS(){return NS},NST,HUT,DOOR,SP,at,bio,Net,Acc,BX,T,VY,SX,SY,warp,begin,upd,openMap,context,get MOM(){return MOM},NG,get dayT(){return dayT},set dayT(v){dayT=v},get STAR(){return STAR},roll,tier,inc,nameOf,look,muts,zoo,shop,env,get mode(){return mode},get BI(){return BI},press,world,save,WI,VINE,GEAR,tr,BOX,set stealT(v){stealT=v}};
+S=cleanS(raw(KEY()));Acc.start().then(label);label();Net.init();setTimeout(()=>0);requestAnimationFrame(loop);
+if(location.hostname==='localhost')window.G={p,I,get S(){return S},get B(){return B},get TRP(){return TRP},get NS(){return NS},NST,HUT,DOOR,SP,at,bio,Net,Acc,BX,T,VY,SX,SY,warp,begin,upd,openMap,context,get MOM(){return MOM},NG,get dayT(){return dayT},set dayT(v){dayT=v},get STAR(){return STAR},roll,tier,inc,nameOf,look,muts,zoo,shop,env,get mode(){return mode},get BI(){return BI},press,world,save,WI,VINE,GEAR,tr,BOX};
 </script>
 </body>
 </html>
